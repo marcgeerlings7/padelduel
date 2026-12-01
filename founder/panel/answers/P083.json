@@ -1,0 +1,13 @@
+{
+  "id": "P083",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "timing",
+  "reason": "Mijn agenda zit al vol met de KNLTB-competitie en in het weekend speel ik ontspannen met vrienden; er nog een ladder naast zetten waarbij ik binnen 14 dagen moet spelen of punten verlies voelt als extra verplichting. Ik heb al een officiële rating, dus waarom nog een tweede?",
+  "objection": "Zijn er in mijn regio wel genoeg duo's op mijn niveau om tegen te spelen, of daag ik steeds dezelfde twee teams uit terwijl ik ook nog zelf de baan moet regelen?",
+  "would_change_my_mind": "Als ik zie dat er in mijn regio al tientallen actieve duo's op mijn niveau meedoen en ik buiten het competitieseizoen gewoon kan pauzeren zonder strafpunten.",
+  "price_too_cheap": 0.5,
+  "price_cheap": 1.5,
+  "price_expensive": 3,
+  "price_too_expensive": 5
+}

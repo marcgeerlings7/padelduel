@@ -1,0 +1,13 @@
+{
+  "id": "P092",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "timing",
+  "reason": "Ik heb één avond per week en die gaat al grotendeels op aan de KNLTB-competitie. Er nog een ladder bij met een deadline van 14 dagen en een puntenaftrek als het niet lukt, past niet in mijn leven met twee kleine kinderen.",
+  "objection": "Ik wil geen strafpunten krijgen omdat een kind ziek is of mijn partner niet kan. Die 14 dagen zijn voor mij gewoon te krap, en ik heb al een officiële rating, dus waarom nog een tweede?",
+  "would_change_my_mind": "Een pauzestand zonder penalty voor drukke weken, of dat de ladder mijn KNLTB-competitiewedstrijden meetelt zodat het geen extra avonden kost.",
+  "price_too_cheap": 0.5,
+  "price_cheap": 2,
+  "price_expensive": 4,
+  "price_too_expensive": 7
+}

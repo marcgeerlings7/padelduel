@@ -1,0 +1,13 @@
+{
+  "id": "P097",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "convenience",
+  "reason": "Ik reis veel voor mijn werk en speel steeds bij andere clubs, dus een ladder die alleen in regio Zwolle draait en me binnen 14 dagen laat spelen of punten kost, past niet bij mijn agenda. Wie de beste is van ons vriendengroepje bijhouden kan ik ook gewoon in een appgroep.",
+  "objection": "Zijn er in mijn regio wel genoeg duo's om tegen te spelen, en ga ik puntenaftrek krijgen omdat ik een week weg ben voor werk?",
+  "would_change_my_mind": "Als mijn vaste vrienden-duo's zich ook inschrijven, zodat het echt zwart op wit zet wie van ons beter is, en ik deadlines kan pauzeren als ik op reis ben.",
+  "price_too_cheap": 0.5,
+  "price_cheap": 2,
+  "price_expensive": 5,
+  "price_too_expensive": 8
+}

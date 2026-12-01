@@ -1,0 +1,13 @@
+{
+  "id": "P018",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "values",
+  "reason": "Ik speel in het weekend met mijn vaste maten voor de lol en het biertje erna. Gaan zoeken naar onbekende duo's van een andere club, met deadlines en puntenaftrek, voelt als verplichting in plaats van ontspanning.",
+  "objection": "Het wordt te serieus: termijnen van 5 en 14 dagen, strafpunten, een beheerder bij betwiste uitslagen. Dat is precies het gedoe waar ik geen zin in heb.",
+  "would_change_my_mind": "Als mijn vaste vriendengroep het onderling gaat gebruiken, zodat het een grapje erbij wordt met onze eigen potjes in plaats van uitdagingen van vreemden.",
+  "price_too_cheap": 1,
+  "price_cheap": 2,
+  "price_expensive": 4,
+  "price_too_expensive": 7
+}

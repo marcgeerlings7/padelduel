@@ -1,0 +1,13 @@
+{
+  "id": "P023",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "convenience",
+  "reason": "Ik reis veel voor mijn werk en speel steeds op andere clubs, dus een regioladder in Zwolle met een deadline van 14 dagen voelt als een verplichting die ik niet kan nakomen. En de vrienden tegen wie ik eigenlijk wil winnen zitten er niet op; dat houden we nu ook gewoon zelf bij.",
+  "objection": "Ik gebruik al Playtomic. Nog een platform erbij, alleen voor mijn regio, met puntenaftrek als ik een week op reis ben, voelt eerder als gedoe dan als leuk.",
+  "would_change_my_mind": "Als mijn vaste tegenstanders zich ook inschrijven en we een eigen onderlinge ranking kunnen bijhouden zonder strafpunten als ik op reis ben, of als het landelijk werkt in plaats van alleen in Zwolle.",
+  "price_too_cheap": 1,
+  "price_cheap": 2,
+  "price_expensive": 5,
+  "price_too_expensive": 8
+}

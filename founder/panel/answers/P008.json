@@ -1,0 +1,13 @@
+{
+  "id": "P008",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Ik wil weten of wij beter zijn dan ons vaste vriendenduo, niet tegen onbekende duo's van andere clubs spelen. Naast de KNLTB-competitie heb ik geen ruimte voor een extra verplichting waarbij ik punten verlies als het binnen twee weken niet lukt.",
+  "objection": "Die puntenaftrek als we het een keer niet binnen 14 dagen kunnen spelen, zeker in competitieperiodes. En als mijn vrienden er niet op staan, bewijst de ladder voor mij helemaal niets.",
+  "would_change_my_mind": "Als ons vriendenduo zich ook inschrijft en we hen direct kunnen uitdagen, zonder strafpunten tijdens de KNLTB-competitieweken.",
+  "price_too_cheap": 0.5,
+  "price_cheap": 1.5,
+  "price_expensive": 3,
+  "price_too_expensive": 5
+}

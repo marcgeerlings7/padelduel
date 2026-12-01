@@ -1,0 +1,13 @@
+{
+  "id": "P024",
+  "buys": true,
+  "purchases_first_month": 2,
+  "reason_code": "need",
+  "reason": "Dit is precies waar we al jaren over zeiken in de groepsapp: wie is nou echt beter. Het is gratis, we spelen toch al elke week, dus ik zet ons duo erop en daag die vrienden uit, als ze tenminste in dezelfde tier zitten.",
+  "objection": "Als het een keer niet lukt om binnen twee weken te spelen, door blessure of vakantie, wil ik geen aftrek krijgen. En het werkt alleen als mijn vaste tegenstanders zich ook inschrijven. Anders daag ik onbekenden uit en daar draait het voor mij niet om.",
+  "would_change_my_mind": "Als onze vaste vrienden-duo's in een andere tier terechtkomen, zodat ik ze niet kan uitdagen, of als de puntenaftrek bij gewoon overmacht toch vaak valt, dan haak ik af.",
+  "price_too_cheap": 0.5,
+  "price_cheap": 1.5,
+  "price_expensive": 3.5,
+  "price_too_expensive": 6
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P007",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Ik speel al KNLTB-competitie met echte scheidsrechterloze maar wel officiële uitslagen; een ladder waar onbekende duo's van andere clubs zelf hun score invoeren voelt als vragen om gedoe. Gratis is mooi, maar ik ga mijn rating niet laten bepalen door wat een tegenstander intikt.",
+  "objection": "Ik vertrouw de uitslagen van tegenstanders niet, en 'een beheerder beoordeelt het' zegt me niets: wie is dat, hoe snel, en op basis waarvan? Woord tegen woord blijft woord tegen woord.",
+  "would_change_my_mind": "Als een uitslag pas telt nadat beide duo's hem bevestigd hebben, en ik zie dat er in Zwolle al genoeg serieuze duo's op mijn niveau meedoen om tussen de competitieseizoenen door echt te kunnen spelen.",
+  "price_too_cheap": 1,
+  "price_cheap": 3,
+  "price_expensive": 6,
+  "price_too_expensive": 10
+}

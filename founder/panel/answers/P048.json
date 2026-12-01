@@ -1,0 +1,13 @@
+{
+  "id": "P048",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "timing",
+  "reason": "Ik heb precies één avond per week en die is al vergeven aan de vaste partij met onze vrienden. Een ladder met uitdagingen van onbekende duo's en een deadline van 14 dagen met puntenaftrek past daar gewoon niet in.",
+  "objection": "Het gaat me om wie de beste is van ons vaste groepje, niet om vreemde duo's uit Zwolle. Dan moeten mijn vrienden zich ook allemaal inschrijven, en naast Playtomic nog iets bijhouden voelt als gedoe.",
+  "would_change_my_mind": "Als ik met alleen ons eigen groepje een privé-ladder kon draaien waarin onze wekelijkse partij automatisch telt, zonder verplichte uitdagingen van anderen.",
+  "price_too_cheap": 0.5,
+  "price_cheap": 1.5,
+  "price_expensive": 3,
+  "price_too_expensive": 5
+}

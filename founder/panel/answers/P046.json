@@ -1,0 +1,13 @@
+{
+  "id": "P046",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Ik regel alles al via Playtomic: open matches, mijn level, boeken. Een aparte ladder met uitdagingen en deadlines naast mijn ontspannen weekendpotjes met vrienden voelt als extra gedoe, en ik weet niet of er in Zwolle genoeg duo's op ons niveau meedoen.",
+  "objection": "Zijn er in mijn regio wel genoeg duo's van ons niveau om tegen te spelen? Als we na twee weken nog niemand hebben om uit te dagen, is het een lege ladder.",
+  "would_change_my_mind": "Als ik zie dat er al tientallen actieve duo's in mijn tier in de regio zitten, of als een paar vrienden van de club al meedoen en ons uitdagen.",
+  "price_too_cheap": 1,
+  "price_cheap": 2,
+  "price_expensive": 4,
+  "price_too_expensive": 6
+}

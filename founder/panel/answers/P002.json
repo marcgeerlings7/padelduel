@@ -1,0 +1,13 @@
+{
+  "id": "P002",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Ik wil weten of wij beter zijn dan ónze vrienden op dinsdag, niet tegen vreemde duo's van andere clubs spelen. Als zij niet meedoen of in een andere tier zitten, levert dit me niks op, en een extra baan boeken voor uitdagingen kost me tijd en geld.",
+  "objection": "Die puntenaftrek als het een keer niet lukt binnen twee weken. Ik heb één vaste avond, en als iemand ons uitdaagt terwijl die al vol zit, word ik gestraft voor iets waar ik niks aan kan doen.",
+  "would_change_my_mind": "Als ik ons vaste vriendenduo kan uitdagen, ongeacht tier, zonder deadlinestraf, zodat onze dinsdagpotjes gewoon meetellen voor een rating.",
+  "price_too_cheap": 0.5,
+  "price_cheap": 1.5,
+  "price_expensive": 3,
+  "price_too_expensive": 5
+}

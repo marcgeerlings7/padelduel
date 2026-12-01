@@ -1,0 +1,13 @@
+{
+  "id": "P060",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Gratis is mooi, maar bij een ladder waar tegenstanders zelf de uitslag invoeren zie ik het gedoe al aankomen. Ik heb mijn competitie en mijn WhatsApp-groepen, daar weet ik tenminste wie ik tegenover me heb.",
+  "objection": "Ik vertrouw de uitslagen van tegenstanders niet: een onbekend duo van een andere club voert iets anders in, en dan moet een beheerder die er niet bij was het beslissen.",
+  "would_change_my_mind": "Als beide duo's de uitslag direct na de wedstrijd moeten bevestigen, en ik een paar mensen uit mijn eigen groep op de ladder zie staan.",
+  "price_too_cheap": 1,
+  "price_cheap": 2,
+  "price_expensive": 4,
+  "price_too_expensive": 7
+}

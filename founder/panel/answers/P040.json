@@ -1,0 +1,13 @@
+{
+  "id": "P040",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Mijn potjes regel ik gewoon in de WhatsApp-groepen en dat werkt prima. Een ladder met deadlines en puntenaftrek voelt als verplichting, en niemand uit mijn groepen zit erop.",
+  "objection": "Het wordt te serieus: uitdagen binnen 5 dagen, spelen binnen 14 dagen, anders strafpunten. Ik speel voor de lol, niet om op een ranglijst te staan.",
+  "would_change_my_mind": "Als een paar vrienden uit mijn WhatsApp-groepen het al gebruiken en me vragen mee te doen.",
+  "price_too_cheap": 0.5,
+  "price_cheap": 1,
+  "price_expensive": 3,
+  "price_too_expensive": 5
+}

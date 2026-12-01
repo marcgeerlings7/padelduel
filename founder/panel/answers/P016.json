@@ -1,0 +1,13 @@
+{
+  "id": "P016",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Mijn dinsdagavond met mijn partner op de club ligt vast en mijn level volg ik al in Playtomic. Een tweede systeem met deadlines erbij voelt als gedoe voor iets wat ik al heb.",
+  "objection": "Die puntenaftrek. Als we een keer niet binnen twee weken kunnen omdat mijn partner ziek is of op vakantie gaat, krijgen wij straf, en wederzijds akkoord voor uitstel hangt af van een ander duo dat ik niet ken.",
+  "would_change_my_mind": "Een pauzeknop voor ons duo (vakantie of blessure) zonder strafpunten, en dat ik uitdagingen op onze vaste dinsdag bij onze eigen club kan spelen.",
+  "price_too_cheap": 1,
+  "price_cheap": 2,
+  "price_expensive": 4,
+  "price_too_expensive": 6
+}
