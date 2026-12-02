@@ -577,3 +577,7 @@ sr-only-tekst en `title`.
 **Tests:** unit `duo/sharedMember` + `shared_player` in challengeService + `sharedPlayerDuoIds` in
 duoService → 600 groen; e2e `15-no-self-play-ladder-badges` (eigen seed: users 52–56, duo's 26–28 in Zwolle,
 tier 9; challenge 12 nu 6-0 voor de Brilstopper) → volledige suite 30/30 groen.
+
+**Admin op productie (verzoek PO 2026-12-02):** datamigratie `20261202150000_promote_po_admin` maakt het
+account van de PO admin (match op md5 van het e-mailadres, zodat het adres niet in de repo staat; alleen als
+het account bestaat en geactiveerd is; gelogd in `audit_log`). Verdere admins via Beheer → Gebruikers.
