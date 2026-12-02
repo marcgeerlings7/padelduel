@@ -27,6 +27,8 @@ type MyDuo = {
   challengeableTiers: { min: number; max: number };
   placementMatchesLeft: number;
   isPaused?: boolean;
+  /** Duo's met een speler van dit duo erin (niet tegen jezelf spelen). */
+  sharedPlayerDuoIds?: string[];
 };
 type ChallengeSummary = { status: string };
 
@@ -156,7 +158,8 @@ export default function LadderPage() {
           (e) =>
             e.tier >= actingDuo.challengeableTiers.min &&
             e.tier <= actingDuo.challengeableTiers.max &&
-            !ownDuoIds.has(e.id),
+            !ownDuoIds.has(e.id) &&
+            !(actingDuo.sharedPlayerDuoIds ?? []).includes(e.id),
         ).length
       : 0;
 
@@ -339,6 +342,7 @@ export default function LadderPage() {
               : null,
             busy: actingDuoBusy,
             blockedReason,
+            sharedPlayerDuoIds: new Set(actingDuo?.sharedPlayerDuoIds ?? []),
             pendingId: challengingId,
             onChallenge: handleChallenge,
           }}

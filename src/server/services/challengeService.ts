@@ -6,6 +6,7 @@ import { getPlacementConfig } from "@/server/services/startRatingService";
 import { notifyChallengeReceived, notifySafely } from "@/server/services/notificationService";
 import { isRegionLaunched } from "@/server/services/regionLaunchService";
 import { isDuoPaused } from "@/lib/duo/pause";
+import { duosShareMember } from "@/lib/duo/sharedMember";
 
 export class ChallengeError extends Error {
   constructor(
@@ -91,6 +92,20 @@ export async function proposeChallenge(
     throw new ChallengeError(
       "Je kunt alleen duo's binnen je eigen regio uitdagen.",
       "different_region",
+      400,
+    );
+  }
+
+  // Niet tegen jezelf spelen (verzoek PO 2026-12-02): twee duo's met een
+  // gemeenschappelijke actieve speler mogen elkaar niet uitdagen.
+  const activeMembers = await prisma.duoMembership.findMany({
+    where: { duoId: { in: [challengerDuoId, challengedDuoId] }, leftAt: null },
+    select: { userId: true, duoId: true },
+  });
+  if (duosShareMember(activeMembers, challengerDuoId, challengedDuoId)) {
+    throw new ChallengeError(
+      "Je kunt geen duo uitdagen waar een speler van jullie duo zelf in zit.",
+      "shared_player",
       400,
     );
   }

@@ -545,14 +545,35 @@ volledige berekening loopt over alle spelers en wordt 5 minuten gecachet (`unsta
 - Check-in bewijst gelijktijdigheid, niet dat er gespeeld is: twee duo's die samenspannen kunnen de code
   doorsturen. De locatiecheck maakt dat lastiger, maar is optioneel en te spoofen. Daarom de signalen erbij.
 - Een speler die in beide duo's zit (multi-duo) kan zijn eigen check-in doen; dat levert het signaal
-  "speler aan beide kanten" op. Tegen jezelf spelen wordt (nog) niet geblokkeerd bij het uitdagen.
+  "speler aan beide kanten" op. Tegen jezelf spelen wordt sinds 2026-12-02 geblokkeerd bij het uitdagen
+  (zie hieronder); het signaal blijft voor oudere wedstrijden.
 - Replay na een ongeldig verklaarde uitslag houdt de check-in van de challenge.
 - Badges: de berekening laadt alle wedstrijden en ratinghistorie; prima voor de huidige schaal, bij veel
-  groei omzetten naar een opgeslagen/incrementele berekening. Geen e-mail bij een nieuwe badge, geen badges
-  van andere spelers zichtbaar (alleen je eigen, op profiel en dashboard). "Koning" is de huidige nummer 1
+  groei omzetten naar een opgeslagen/incrementele berekening. Geen e-mail bij een nieuwe badge. (Sinds
+  2026-12-02 staan badges ook op de ladder, zie hieronder.) "Koning" is de huidige nummer 1
   (regio met ≥ 5 actieve duo's), niet "ooit nummer 1".
 - Signalendrempels staan in platform_config maar zijn nog niet aan echte data getoetst.
 
 **Tests:** unit (check-in, signalen, badges) → 597 groen; e2e `14-check-in-signals-badges` (QR tonen +
 scannen via `/check-in`, eigen code weigeren, signaal bij beheerder, badges op dashboard/profiel) → volledige
 suite 28/28 groen.
+
+## Niet tegen jezelf spelen & badges op de ladder (verzoek PO 2026-12-02)
+
+**Niet tegen jezelf spelen:** `proposeChallenge` weigert een uitdaging als beide duo's een actieve speler delen
+(code `shared_player`, 400) — geldt ook binnen de plaatsingsperiode. `GET /api/duos/me` geeft per eigen duo
+`sharedPlayerDuoIds` (actieve duo's waar een van de spelers ook in zit); de ladder toont voor die duo's geen
+Uitdagen-knop en telt ze niet mee in "uit te dagen". Geen schemawijziging (multi-duo blijft toegestaan).
+Restrisico: al bestaande challenges tussen zulke duo's worden niet aangepast; het signaal "speler aan beide
+kanten" vangt die nog op.
+
+**Badges op de ladder:** `/api/ladder` geeft per duo `badges` (max. 3, constante
+`LADDER_BADGE_LIMIT = 3` in badgeService — weergavekeuze, geen spelregel): de unie van de behaalde badges van
+de actieve leden, zeldzaamste eerst, zonder "Founding" (die heeft al een eigen label). Gebruikt dezelfde
+5-minutencache als de badgepagina; faalt de berekening, dan toont de ladder gewoon geen badges. Mobiel staan
+de iconen op de meta-regel (de naam blijft leesbaar), vanaf `sm` achter de naam; de namen staan als
+sr-only-tekst en `title`.
+
+**Tests:** unit `duo/sharedMember` + `shared_player` in challengeService + `sharedPlayerDuoIds` in
+duoService → 600 groen; e2e `15-no-self-play-ladder-badges` (eigen seed: users 52–56, duo's 26–28 in Zwolle,
+tier 9; challenge 12 nu 6-0 voor de Brilstopper) → volledige suite 30/30 groen.

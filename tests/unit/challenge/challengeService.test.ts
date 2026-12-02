@@ -439,3 +439,20 @@ describe("listChallengesForDuo (post-v1: meerdere matches per challenge)", () =>
     expect(mockPrisma.duoMembership.findMany).not.toHaveBeenCalled();
   });
 });
+
+describe("proposeChallenge: niet tegen jezelf spelen (verzoek PO 2026-12-02)", () => {
+  it("weigert een duo met een gemeenschappelijke speler", async () => {
+    mockPrisma.duo.findUnique
+      .mockResolvedValueOnce(duo({ id: "duo-a" }))
+      .mockResolvedValueOnce(duo({ id: "duo-b" }));
+    mockPrisma.duoMembership.findMany.mockResolvedValueOnce([
+      { userId: "user-1", duoId: "duo-a" },
+      { userId: "user-2", duoId: "duo-a" },
+      { userId: "user-2", duoId: "duo-b" },
+      { userId: "user-3", duoId: "duo-b" },
+    ]);
+
+    await expect(proposeChallenge("duo-a", "duo-b", "user-1")).rejects.toMatchObject({ code: "shared_player" });
+    expect(mockPrisma.challenge.create).not.toHaveBeenCalled();
+  });
+});

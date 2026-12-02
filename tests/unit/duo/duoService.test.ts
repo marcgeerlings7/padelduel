@@ -11,6 +11,7 @@ const mockPrisma = {
     update: vi.fn(),
   },
   duoMembership: {
+    findMany: vi.fn(async () => [] as Array<{ userId: string; duoId: string }>),
     count: vi.fn(),
     findFirst: vi.fn(),
     create: vi.fn(),
@@ -366,6 +367,16 @@ describe("listMyDuos", () => {
         region: { launchedAt: new Date("2026-01-01") },
       },
     ] as never);
+    mockPrisma.duoMembership.findMany
+      .mockResolvedValueOnce([
+        { userId: "user-1", duoId: "duo-a" },
+        { userId: "user-2", duoId: "duo-a" },
+        { userId: "user-1", duoId: "duo-b" },
+        { userId: "user-3", duoId: "duo-b" },
+      ])
+      .mockResolvedValueOnce([
+        { userId: "user-2", duoId: "duo-c" },
+      ]);
     mockGetLadderPositions.mockResolvedValueOnce([
       { id: "duo-x", position: 1, isFoundingDuo: true },
       { id: "duo-a", position: 2, isFoundingDuo: true },
@@ -384,6 +395,8 @@ describe("listMyDuos", () => {
       [{ min: 12, max: 14 }, 7],
       [{ min: 11, max: 11 }, 0],
     ]);
+    // Niet tegen jezelf spelen: duo-a deelt user-1 met duo-b en user-2 met duo-c.
+    expect(result.map((d) => d.sharedPlayerDuoIds)).toEqual([["duo-b", "duo-c"], ["duo-a"]]);
     // Pauzestand, regio-lancering en Founding Duo (akkoord PO 2026-12-02).
     expect(result.map((d) => [d.isPaused, d.regionOpen, d.isFoundingDuo])).toEqual([
       [true, false, true],

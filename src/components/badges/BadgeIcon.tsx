@@ -42,18 +42,18 @@ const ICONS: Record<BadgeId, LucideIcon> = {
 };
 
 /** Rond badge-embleem; grijs zolang de badge nog niet verdiend is. */
-export function BadgeIcon({ id, earned, size = "md" }: { id: BadgeId; earned: boolean; size?: "sm" | "md" }) {
+export function BadgeIcon({ id, earned, size = "md" }: { id: BadgeId; earned: boolean; size?: "xs" | "sm" | "md" }) {
   const Icon = ICONS[id];
   return (
     <span
       aria-hidden
       className={cn(
         "flex shrink-0 items-center justify-center rounded-full",
-        size === "md" ? "size-11" : "size-8",
+        size === "md" ? "size-11" : size === "sm" ? "size-8" : "size-5",
         earned ? "bg-ball text-ball-foreground shadow-card" : "border border-dashed border-input bg-muted text-muted-foreground",
       )}
     >
-      <Icon className={size === "md" ? "size-5" : "size-4"} />
+      <Icon className={size === "md" ? "size-5" : size === "sm" ? "size-4" : "size-3"} />
     </span>
   );
 }

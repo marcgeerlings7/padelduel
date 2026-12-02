@@ -697,7 +697,7 @@ async function main() {
   const PUMP_MATCHES = [
     { n: 10, challenger: 24, challenged: 25, score: "6-2,6-3", days: 8 },
     { n: 11, challenger: 25, challenged: 24, score: "6-1,6-4", days: 6 },
-    { n: 12, challenger: 24, challenged: 25, score: "6-3,6-2", days: 4 },
+    { n: 12, challenger: 24, challenged: 25, score: "6-0,6-2", days: 4 }, // Brilstopper-badge (e2e 15)
     { n: 13, challenger: 25, challenged: 24, score: "6-4,6-2", days: 2 },
   ];
   for (const pm of PUMP_MATCHES) {
@@ -733,7 +733,59 @@ async function main() {
     });
   }
 
-  console.log(`Seed klaar: 3 regio's, 51 users, 1 admin, ${duoIds.length} actieve duo's.`);
+  // ---------------------------------------------------------------------
+  // 10) Niet tegen jezelf spelen (verzoek PO 2026-12-02, e2e 15). Zwolle,
+  //     tier 9, users 52-56: Yara (52) zit in Eigen Team (52/53) én Ander
+  //     Team (52/54); Vreemd Team (55/56) deelt niemand.
+  // ---------------------------------------------------------------------
+  const SELF_USERS: Array<[number, string]> = [
+    [52, "Yara Dubbel"],
+    [53, "Zeno Eigen"],
+    [54, "Anouk Ander"],
+    [55, "Bram Vreemd"],
+    [56, "Cleo Vreemd"],
+  ];
+  for (const [n, displayName] of SELF_USERS) {
+    await prisma.user.upsert({
+      where: { id: userId(n) },
+      update: { displayName },
+      create: {
+        id: userId(n),
+        email: `user${n}@example.com`,
+        displayName,
+        passwordHash,
+        role: "USER",
+        isActive: true,
+        activatedAt: new Date(),
+      },
+    });
+  }
+  const SELF_DUOS: Array<{ n: number; name: string; members: [number, number]; rating: number }> = [
+    { n: 26, name: "Eigen Team", members: [52, 53], rating: 950 },
+    { n: 27, name: "Ander Team", members: [52, 54], rating: 940 },
+    { n: 28, name: "Vreemd Team", members: [55, 56], rating: 945 },
+  ];
+  for (const duo of SELF_DUOS) {
+    const [a, b] = duo.members;
+    const data = {
+      name: duo.name,
+      regionId: zwolle.id,
+      memberPairKey: memberPairKey(userId(a), userId(b)),
+      isActive: true,
+      currentRating: duo.rating,
+      matchesPlayed: 12,
+    };
+    await prisma.duo.upsert({ where: { id: duoId(duo.n) }, update: data, create: { id: duoId(duo.n), ...data } });
+    duoIds.push(duoId(duo.n));
+  }
+  await prisma.duoMembership.deleteMany({ where: { duoId: { in: SELF_DUOS.map((d) => duoId(d.n)) } } });
+  for (const duo of SELF_DUOS) {
+    for (const member of duo.members) {
+      await prisma.duoMembership.create({ data: { userId: userId(member), duoId: duoId(duo.n) } });
+    }
+  }
+
+  console.log(`Seed klaar: 3 regio's, 56 users, 1 admin, ${duoIds.length} actieve duo's.`);
   console.log(
     "Demo-scenario user1@example.com: rating-historie, openstaande challenges, open dispute, openstaande duo-uitnodiging.",
   );
