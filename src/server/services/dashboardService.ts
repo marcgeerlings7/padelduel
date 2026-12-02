@@ -4,7 +4,10 @@ import { getLadder, LadderEntry } from "@/server/services/ladderService";
 import { DuoStatsSummary, toDuoStatsSummary } from "@/lib/stats";
 import { getConfigNumber } from "@/server/repositories/platformConfigRepository";
 import { getDuoStats } from "@/server/services/statsService";
+import { getPauseConfig } from "@/server/services/duoPauseService";
 import { publicDisplayName } from "@/lib/profile/displayName";
+import { isDuoPaused } from "@/lib/duo/pause";
+import { isRegionOpen } from "@/lib/region/launch";
 
 export type DashboardDuoCard = {
   duo: {
@@ -21,6 +24,13 @@ export type DashboardDuoCard = {
      * nooit het e-mailadres); null als er (nog) geen partner is.
      */
     partnerName: string | null;
+    /** Pauzestand (akkoord PO 2026-12-02): einde van de (laatste) pauze; gepauzeerd = in de toekomst. */
+    pausedUntil: Date | null;
+    isPaused: boolean;
+    /** Afgeleid: een van de eerste `founding_duo_count` inschrijvingen van de regio. */
+    isFoundingDuo: boolean;
+    /** Afgeleid uit region.launchedAt: uitdagen kan pas als de regio open is. */
+    regionOpen: boolean;
   } & DuoStatsSummary; // afgeleide statistieken (KNLTB-aanvullingen), zelfde velden als LadderEntry
   above: LadderEntry[];
   below: LadderEntry[];
@@ -31,6 +41,8 @@ export type DashboardData = {
   activeDuoCount: number;
   maxActiveDuos: number;
   canFormMoreDuos: boolean;
+  /** `duo_pause_max_days` (platform_config), voor de pauzekeuze in de UI. */
+  pauseMaxDays: number;
 };
 
 const NEARBY_COUNT = 3;
@@ -42,9 +54,10 @@ export async function getDashboard(userId: string): Promise<DashboardData> {
     orderBy: { joinedAt: "asc" },
   });
 
-  const [maxActiveDuos, tierSize] = await Promise.all([
+  const [maxActiveDuos, tierSize, pauseConfig] = await Promise.all([
     getConfigNumber("max_active_duos_per_user"),
     getConfigNumber("rating_tier_size"),
+    getPauseConfig(),
   ]);
 
   // Eén ladder-query per regio, ook als de gebruiker meerdere duo's in
@@ -89,6 +102,10 @@ export async function getDashboard(userId: string): Promise<DashboardData> {
         ladderSize: ladder.length,
         tier: getTier(duo.currentRating, tierSize),
         partnerName: partnerMembership ? publicDisplayName(partnerMembership.user) : null,
+        pausedUntil: duo.pausedUntil,
+        isPaused: isDuoPaused(duo.pausedUntil, new Date()),
+        isFoundingDuo: ownEntry?.isFoundingDuo ?? false,
+        regionOpen: isRegionOpen(duo.region),
         ...toDuoStatsSummary(stats),
       },
       above,
@@ -101,5 +118,6 @@ export async function getDashboard(userId: string): Promise<DashboardData> {
     activeDuoCount: memberships.length,
     maxActiveDuos,
     canFormMoreDuos: memberships.length < maxActiveDuos,
+    pauseMaxDays: pauseConfig.maxDays,
   };
 }

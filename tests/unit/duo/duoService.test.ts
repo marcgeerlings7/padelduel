@@ -40,6 +40,7 @@ vi.mock("@/server/repositories/platformConfigRepository", () => ({
 
 const mockGetLadderPositions = vi.fn();
 vi.mock("@/server/services/ladderService", () => ({ getLadderPositions: mockGetLadderPositions }));
+vi.mock("@/server/services/regionLaunchService", () => ({ tryOpenRegionSafely: vi.fn() }));
 
 const { proposeDuo, respondToInvitation, dissolveDuo, listMyDuos, DuoError } = await import(
   "@/server/services/duoService"
@@ -348,13 +349,27 @@ describe("listMyDuos", () => {
       throw new Error(`onverwachte config-key in test: ${key}`);
     });
     mockPrisma.duo.findMany.mockResolvedValueOnce([
-      { id: "duo-a", regionId: "r1", currentRating: 1250, matchesPlayed: 3 },
-      { id: "duo-b", regionId: "r1", currentRating: 1180, matchesPlayed: 12 },
+      {
+        id: "duo-a",
+        regionId: "r1",
+        currentRating: 1250,
+        matchesPlayed: 3,
+        pausedUntil: new Date(Date.now() + 86_400_000),
+        region: { launchedAt: null },
+      },
+      {
+        id: "duo-b",
+        regionId: "r1",
+        currentRating: 1180,
+        matchesPlayed: 12,
+        pausedUntil: null,
+        region: { launchedAt: new Date("2026-01-01") },
+      },
     ] as never);
     mockGetLadderPositions.mockResolvedValueOnce([
-      { id: "duo-x", position: 1 },
-      { id: "duo-a", position: 2 },
-      { id: "duo-b", position: 3 },
+      { id: "duo-x", position: 1, isFoundingDuo: true },
+      { id: "duo-a", position: 2, isFoundingDuo: true },
+      { id: "duo-b", position: 3, isFoundingDuo: false },
     ]);
 
     const result = await listMyDuos("user-1");
@@ -368,6 +383,11 @@ describe("listMyDuos", () => {
     expect(result.map((d) => [d.challengeableTiers, d.placementMatchesLeft])).toEqual([
       [{ min: 12, max: 14 }, 7],
       [{ min: 11, max: 11 }, 0],
+    ]);
+    // Pauzestand, regio-lancering en Founding Duo (akkoord PO 2026-12-02).
+    expect(result.map((d) => [d.isPaused, d.regionOpen, d.isFoundingDuo])).toEqual([
+      [true, false, true],
+      [false, true, false],
     ]);
   });
 });

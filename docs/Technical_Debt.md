@@ -462,3 +462,52 @@ Eén schemamigratie: `20260928150000_knltb_profile_walkover_postponement_notific
 **UI:** `/api/regions` zet de demoregio achteraan (`sortRegionsDemoLast`, `src/lib/region/demo.ts`), zodat bezoekers en keuzelijsten standaard een echte regio tonen; de ladder opent voor ingelogde spelers in de regio van hun eerste duo. Daarbij een bestaande race opgelost: een tweede (strict-mode) regio-fetch overschreef de regiokeuze van de gebruiker.
 **Restrisico's:** het wachtwoord is bekend bij iedereen aan wie de PO het geeft; iedereen met dat wachtwoord kan de demo-data wijzigen (uitdagen, uitslagen). Resetten = een nieuwe migratie/handmatige SQL op de vaste id's (`d0000000-…`). Geen e-mailactivatie nodig. Admin-herberekening van de regio Demo wijzigt ook de demo-ratings (alleen ongespeelde duo's).
 **Tests:** e2e `12-demo-accounts` (inloggen, eigen regio als standaard, bezoeker ziet echte regio) → suite 21/21 groen; unit 544 groen.
+
+---
+
+## Lancering, pauze & groepslink (akkoord PO 2026-12-02)
+
+**Aanleiding:** het gesimuleerde kopers-panel (`/founder`, pitch v1 → v2) liet zien dat het kip-en-ei-probleem
+("lege ladder") en de verplichting ("geen tijd/vakantie") de belangrijkste redenen waren om af te haken. Pitch v2
+(lanceren bij een drempel) haalde 6/20 tegen 2/20, met als nieuwe bezwaren "geen openingsdatum" en "de drempel
+wordt misschien nooit gehaald". De PO koos alle vier de vervolgstappen.
+
+**Schema (migratie `20261202120000_region_launch_pause_referral`):**
+- `region.launch_threshold`, `region.launch_deadline`, `region.launched_at` (bestaande regio's: backfill op
+  `created_at` → open; daarna default `now()`). CHECK: een regio in pre-launch heeft een drempel of een datum.
+- `duo.paused_until`.
+- `app_user.referral_code` (uniek, lui aangemaakt) en `app_user.referred_by_user_id` (FK, `ON DELETE SET NULL`,
+  CHECK niet naar zichzelf).
+- platform_config: `duo_pause_max_days` = 28, `duo_pause_cooldown_days` = 14, `founding_duo_count` = 250.
+
+**Afgeleid, niet opgeslagen:** "regio open" = `launched_at IS NOT NULL`; "gepauzeerd" = `paused_until > now()`;
+Founding Duo = `ROW_NUMBER()` op `created_at` over alle duo's van de regio ≤ `founding_duo_count` (ook ontbonden
+duo's tellen mee in de volgorde, dus het label verschuift nooit naar een later duo).
+
+**Regels:**
+- Pre-launch: inschrijven en duo's vormen kan; `proposeChallenge` weigert met `region_not_launched`. De regio
+  gaat open via één voorwaardelijke `UPDATE … WHERE launched_at IS NULL` (idempotent) zodra het aantal actieve
+  duo's de drempel haalt (direct na het accepteren van een duo-uitnodiging) of de datum verstreken is (job
+  `/api/jobs/run-all`, elk uur). Admin: `/admin/regions` (pre-launch instellen of direct openen; terug naar
+  pre-launch alleen zolang er in de regio nog niet uitgedaagd is). Audit: `region_prelaunch_set`, `region_opened`.
+- Pauze: alleen zonder lopende uitdaging (PENDING/ACCEPTED), 1..`duo_pause_max_days` dagen, wachttijd
+  `duo_pause_cooldown_days` vanaf het einde van de vorige pauze (bij vroegtijdig stoppen vanaf dat moment).
+  Gepauzeerd duo kan niet uitdagen (`challenger_paused`) en niet uitgedaagd worden (`challenged_paused`), dus ook
+  geen forfeit. Audit: `duo_paused`, `duo_resumed`.
+- Groepslink: `/register?ref=<code>` (8 tekens, willekeurig, zonder 0/O/1/I/L). De teller op het dashboard telt
+  alleen geactiveerde accounts en toont nooit namen. Een onbekende code wordt stil genegeerd.
+
+**Bewuste keuzes / restrisico's:**
+- Race: `proposeChallenge` is niet transactioneel; pauzeren tegelijk met een binnenkomende uitdaging kan in een
+  klein venster allebei slagen (de uitdaging ontstaat dan bij een gepauzeerd duo). Pauze stoppen of de uitdaging
+  weigeren lost het op; een forfeit door niet reageren blijft in dat geval wel mogelijk.
+- Geen teller per club: er is geen club-entiteit (PRD §4: geen club-administratie). De groepslink is per speler.
+- Geen e-mail "je regio is open" bij de opening: de opening is wel zichtbaar op ladder/dashboard. Kandidaat voor
+  een volgende stap (nieuwe notificatiesoort met afmeldvoorkeur).
+- Bestaande productieregio's zijn open (backfill) en alle duo's daar zijn (≤ 250) Founding Duo.
+- De datum uit `/admin/regions` is het begin van die dag in de tijdzone van de browser van de admin.
+- Landingspagina en FAQ noemen bewust geen getallen (statisch); /info toont de actuele waarden uit platform_config.
+
+**Tests:** unit (lancering, pauze, groepslinkcode, challenge-weigeringen, dashboard/listMyDuos) → 573 groen;
+e2e `13-launch-pause-referral` (teller + geblokkeerd uitdagen + admin opent regio, pauze + wachttijd,
+registreren via groepslink) → volledige suite 25/25 groen. Seed: regio Zwijndrecht, users 38–43, duo's 19–21.

@@ -9,7 +9,9 @@
  * zitten bewust in twee duo's tegelijk, zodat multi-duo-gedrag (FR-1.4)
  * vanaf het begin zichtbaar is. Daarnaast regio Zwolle (users 21-26, 3 duo's
  * met geaccepteerde challenges) voor de walkover/opgave/uitstel-scenario's,
- * plus users 28-37 / duo's 14-18 voor startrating & plaatsing (e2e 11).
+ * plus users 28-37 / duo's 14-18 voor startrating & plaatsing (e2e 11), en
+ * regio Zwijndrecht (pre-launch) + users 38-43 / duo's 19-21 voor lancering,
+ * pauze en groepslink (e2e 13).
  */
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
@@ -27,6 +29,9 @@ const REGION_ID = seedId(0, 1);
 // 10 rijen, Smash Sisters bovenaan) ongemoeid; "Zwolle" sorteert na
 // "Utrecht", dus de standaardregio op /ladder blijft Utrecht.
 const REGION_ZWOLLE_ID = seedId(0, 2);
+// Derde regio, in pre-launch (akkoord PO 2026-12-02), uitsluitend voor e2e 13.
+// "Zwijndrecht" bevat geen "Zwolle" (e2e 11 zoekt knoppen op die naam).
+const REGION_PRELAUNCH_ID = seedId(0, 3);
 const userId = (n: number) => seedId(1, n);
 const duoId = (n: number) => seedId(2, n);
 const ADMIN_ID = seedId(3, 1);
@@ -546,7 +551,75 @@ async function main() {
     }
   }
 
-  console.log(`Seed klaar: 2 regio's, 37 users, 1 admin, ${duoIds.length} actieve duo's.`);
+  // ---------------------------------------------------------------------
+  // 8) Lancering, pauze & groepslink (akkoord PO 2026-12-02, e2e 13).
+  //    - Regio Zwijndrecht in pre-launch: drempel 5, uiterlijk over 30 dagen;
+  //      duo's 19/20 (users 38-41) → teller "nog 3 duo's".
+  //    - Pauze Paleis (users 42/43, duo 21) in Zwolle, tier 11 en met
+  //      gespeelde wedstrijden (dus buiten de herberekening van e2e 11).
+  // ---------------------------------------------------------------------
+  const prelaunch = await prisma.region.upsert({
+    where: { id: REGION_PRELAUNCH_ID },
+    update: { name: "Zwijndrecht", slug: "zwijndrecht", launchedAt: null, launchThreshold: 5, launchDeadline: daysFromNow(30) },
+    create: {
+      id: REGION_PRELAUNCH_ID,
+      name: "Zwijndrecht",
+      slug: "zwijndrecht",
+      launchedAt: null,
+      launchThreshold: 5,
+      launchDeadline: daysFromNow(30),
+    },
+  });
+  const LAUNCH_USERS: Array<[number, string]> = [
+    [38, "Jet Starter"],
+    [39, "Koen Vroeg"],
+    [40, "Lot Wachter"],
+    [41, "Max Geduld"],
+    [42, "Nina Rust"],
+    [43, "Otto Vrij"],
+  ];
+  for (const [n, displayName] of LAUNCH_USERS) {
+    await prisma.user.upsert({
+      where: { id: userId(n) },
+      update: { displayName, referralCode: null },
+      create: {
+        id: userId(n),
+        email: `user${n}@example.com`,
+        displayName,
+        passwordHash,
+        role: "USER",
+        isActive: true,
+        activatedAt: new Date(),
+      },
+    });
+  }
+  const LAUNCH_DUOS: Array<{ n: number; name: string; members: [number, number]; regionId: string; rating: number; played: number }> = [
+    { n: 19, name: "Eerste Opslag", members: [38, 39], regionId: prelaunch.id, rating: 1200, played: 0 },
+    { n: 20, name: "Wacht Even", members: [40, 41], regionId: prelaunch.id, rating: 1200, played: 0 },
+    { n: 21, name: "Pauze Paleis", members: [42, 43], regionId: zwolle.id, rating: 1150, played: 6 },
+  ];
+  for (const duo of LAUNCH_DUOS) {
+    const [a, b] = duo.members;
+    const data = {
+      name: duo.name,
+      regionId: duo.regionId,
+      memberPairKey: memberPairKey(userId(a), userId(b)),
+      isActive: true,
+      currentRating: duo.rating,
+      matchesPlayed: duo.played,
+      pausedUntil: null,
+    };
+    await prisma.duo.upsert({ where: { id: duoId(duo.n) }, update: data, create: { id: duoId(duo.n), ...data } });
+    duoIds.push(duoId(duo.n));
+  }
+  await prisma.duoMembership.deleteMany({ where: { duoId: { in: LAUNCH_DUOS.map((d) => duoId(d.n)) } } });
+  for (const duo of LAUNCH_DUOS) {
+    for (const member of duo.members) {
+      await prisma.duoMembership.create({ data: { userId: userId(member), duoId: duoId(duo.n) } });
+    }
+  }
+
+  console.log(`Seed klaar: 3 regio's, 43 users, 1 admin, ${duoIds.length} actieve duo's.`);
   console.log(
     "Demo-scenario user1@example.com: rating-historie, openstaande challenges, open dispute, openstaande duo-uitnodiging.",
   );

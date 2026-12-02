@@ -9,6 +9,9 @@ import { challengeableTierRange, placementMatchesLeft } from "@/lib/challenge/pl
 import { publicDisplayName } from "@/lib/profile/displayName";
 import { getLadderPositions } from "@/server/services/ladderService";
 import type { DuoCategoryName } from "@/lib/duo/validation";
+import { isDuoPaused } from "@/lib/duo/pause";
+import { isRegionOpen } from "@/lib/region/launch";
+import { tryOpenRegionSafely } from "@/server/services/regionLaunchService";
 
 export class DuoError extends Error {
   constructor(
@@ -202,6 +205,9 @@ export async function respondToInvitation(
       });
       return createdDuo;
     });
+    // Regio-lancering: misschien haalt dit duo de drempel. Ná de commit en
+    // zonder de aanroeper te breken.
+    await tryOpenRegionSafely(duo.regionId);
     return { duoId: duo.id };
   } catch {
     throw new DuoError(
@@ -274,6 +280,7 @@ export async function listMyDuos(userId: string) {
   const ladders = new Map(
     await Promise.all(regionIds.map(async (regionId) => [regionId, await getLadderPositions(regionId)] as const)),
   );
+  const now = new Date();
   return duos.map((duo) => {
     const ladder = ladders.get(duo.regionId) ?? [];
     const entry = ladder.find((row) => row.id === duo.id);
@@ -290,6 +297,11 @@ export async function listMyDuos(userId: string) {
       /** Afgeleide ladderpositie in de eigen regio (null als het duo er onverwacht niet in staat). */
       position: entry?.position ?? null,
       ladderSize: ladder.length,
+      /** Pauzestand (afgeleid uit pausedUntil). */
+      isPaused: isDuoPaused(duo.pausedUntil, now),
+      /** Regio-lancering: false zolang de regio in pre-launch staat. */
+      regionOpen: isRegionOpen(duo.region),
+      isFoundingDuo: entry?.isFoundingDuo ?? false,
     };
   });
 }

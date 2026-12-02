@@ -13,9 +13,10 @@ import { LadderTable } from "@/components/ladder/LadderTable";
 import { NativeSelect } from "@/components/ladder/NativeSelect";
 import type { LadderRow } from "@/components/ladder/ladder-model";
 import { apiFetch, ApiError } from "@/lib/client/api";
+import { RegionLaunchCard, type RegionLaunchJson } from "@/components/app/RegionLaunchCard";
 import { getStoredToken } from "@/lib/client/session";
 
-type Region = { id: string; name: string; slug: string };
+type Region = { id: string; name: string; slug: string; launch?: RegionLaunchJson };
 type LadderResponse = { region: Region; ladder: LadderRow[]; tierSize: number };
 type MyDuo = {
   id: string;
@@ -25,6 +26,7 @@ type MyDuo = {
   /** Plaatsingsperiode (akkoord PO 2026-11-22): tier-bereik dat dit duo mag uitdagen. */
   challengeableTiers: { min: number; max: number };
   placementMatchesLeft: number;
+  isPaused?: boolean;
 };
 type ChallengeSummary = { status: string };
 
@@ -141,6 +143,13 @@ export default function LadderPage() {
 
   const actingDuo = myDuosInRegion.find((d) => d.id === actingDuoId) ?? null;
   const actingEntry = (actingDuo && ladder?.find((e) => e.id === actingDuo.id)) || null;
+  const regionLaunch = selectedRegion?.launch ?? null;
+  const blockedReason =
+    regionLaunch && !regionLaunch.isOpen
+      ? "Uitdagen kan zodra deze regio opengaat"
+      : actingDuo?.isPaused
+        ? "Jullie duo is gepauzeerd"
+        : null;
   const challengeableCount =
     actingDuo && ladder
       ? ladder.filter(
@@ -213,6 +222,20 @@ export default function LadderPage() {
           ) : null
         }
       />
+
+      {regionLaunch && selectedRegion ? (
+        <RegionLaunchCard launch={regionLaunch} regionName={selectedRegion.name} />
+      ) : null}
+
+      {actingDuo?.isPaused ? (
+        <div role="status" className="rounded-lg border border-warning/30 bg-warning-soft px-4 py-3 text-sm text-warning">
+          <span className="font-semibold">{actingDuo.name} is gepauzeerd.</span> Jullie kunnen niet uitdagen of
+          uitgedaagd worden.{" "}
+          <Link href={`/duos/${actingDuo.id}`} className="font-semibold underline underline-offset-4">
+            Pauze beheren
+          </Link>
+        </div>
+      ) : null}
 
       {/* Jouw duo / inlog-uitnodiging */}
       {loadingOwnState || (ladder === null && !error) ? (
@@ -315,6 +338,7 @@ export default function LadderPage() {
               ? { id: actingDuo.id, tier: actingDuo.tier, maxTier: actingDuo.challengeableTiers.max }
               : null,
             busy: actingDuoBusy,
+            blockedReason,
             pendingId: challengingId,
             onChallenge: handleChallenge,
           }}

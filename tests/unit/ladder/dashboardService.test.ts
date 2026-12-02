@@ -8,6 +8,7 @@ const mockGetConfigNumber = vi.fn();
 
 vi.mock("@/lib/prisma", () => ({ prisma: mockPrisma }));
 vi.mock("@/server/services/ladderService", () => ({ getLadder: mockGetLadder }));
+vi.mock("@/server/services/duoPauseService", () => ({ getPauseConfig: async () => ({ maxDays: 28, cooldownDays: 14 }) }));
 vi.mock("@/server/repositories/platformConfigRepository", () => ({
   getConfigNumber: mockGetConfigNumber,
 }));

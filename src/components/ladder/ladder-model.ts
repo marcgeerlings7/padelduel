@@ -23,6 +23,10 @@ export type LadderRow = {
   reliability: Reliability;
   inactive: boolean;
   lastActivityAt: string;
+  /** Afgeleid: bij de eerste `founding_duo_count` inschrijvingen van de regio (akkoord PO 2026-12-02). */
+  isFoundingDuo?: boolean;
+  /** Afgeleid uit paused_until: kan nu niet uitgedaagd worden. */
+  isPaused?: boolean;
 };
 
 export type TierGroup<T extends { tier: number }> = { tier: number; entries: T[] };

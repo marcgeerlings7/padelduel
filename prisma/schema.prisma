@@ -144,6 +144,13 @@ model Region {
   name      String   @db.VarChar(100)
   slug      String   @unique @db.VarChar(100)
   createdAt DateTime @default(now()) @map("created_at")
+  // Lancering (akkoord PO 2026-12-02): open = launchedAt != null (afgeleid).
+  // In pre-launch opent de regio bij launchThreshold actieve duo's of uiterlijk
+  // op launchDeadline (job + direct na het aanmaken van een duo). CHECK-
+  // constraints (drempel > 0; pre-launch heeft drempel of datum) staan in de migratie.
+  launchThreshold Int?      @map("launch_threshold")
+  launchDeadline  DateTime? @map("launch_deadline")
+  launchedAt      DateTime? @default(now()) @map("launched_at")
 
   duos           Duo[]
   apiClients     ApiClient[]
@@ -171,6 +178,13 @@ model User {
   knltbLevelVerifiedAt         DateTime? @map("knltb_level_verified_at")
   knltbLevelVerifiedById       String?   @map("knltb_level_verified_by") @db.Uuid
   knltbVerificationRequestedAt DateTime? @map("knltb_verification_requested_at")
+  // Groepslink (akkoord PO 2026-12-02): persoonlijke uitnodigingscode (lui
+  // aangemaakt) en wie deze speler binnenbracht. Alleen aantallen worden getoond.
+  referralCode                 String?   @unique @map("referral_code") @db.VarChar(16)
+  referredByUserId             String?   @map("referred_by_user_id") @db.Uuid
+
+  referredBy    User?  @relation("UserReferredBy", fields: [referredByUserId], references: [id], onDelete: SetNull)
+  referredUsers User[] @relation("UserReferredBy")
 
   knltbLevelVerifiedBy    User?  @relation("KnltbLevelVerifiedBy", fields: [knltbLevelVerifiedById], references: [id], onDelete: SetNull)
   knltbLevelVerifications User[] @relation("KnltbLevelVerifiedBy")
@@ -191,6 +205,7 @@ model User {
 
   @@index([email], map: "idx_app_user_email")
   @@index([knltbVerificationRequestedAt], map: "idx_app_user_knltb_verification_requested")
+  @@index([referredByUserId], map: "idx_app_user_referred_by")
   @@map("app_user")
 }
 
@@ -216,6 +231,10 @@ model Duo {
   createdAt                    DateTime     @default(now()) @map("created_at")
   version                      Int          @default(0)
   category                     DuoCategory?
+  // Pauzestand (akkoord PO 2026-12-02): gepauzeerd zolang pausedUntil in de
+  // toekomst ligt (afgeleid). Een verstreken waarde blijft staan voor de
+  // pauze-cooldown.
+  pausedUntil                  DateTime?    @map("paused_until")
 
   region                 Region                  @relation(fields: [regionId], references: [id])
   memberships            DuoMembership[]

@@ -16,7 +16,12 @@ export async function POST(request: NextRequest) {
 
   let emailSent: boolean;
   try {
-    ({ emailSent } = await register(parsed.data.email, parsed.data.password, parsed.data.displayName));
+    ({ emailSent } = await register(
+      parsed.data.email,
+      parsed.data.password,
+      parsed.data.displayName,
+      parsed.data.referralCode,
+    ));
   } catch (err) {
     if (err instanceof AuthError) {
       return jsonError(err.message, err.httpStatus, err.code);

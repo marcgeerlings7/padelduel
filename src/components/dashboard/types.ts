@@ -21,6 +21,10 @@ export type DashboardDuo = {
   reliability: Reliability;
   inactive: boolean;
   lastActivityAt: string;
+  pausedUntil: string | null;
+  isPaused: boolean;
+  isFoundingDuo: boolean;
+  regionOpen: boolean;
 };
 
 export type DashboardDuoCard = { duo: DashboardDuo; above: LadderRow[]; below: LadderRow[] };
@@ -30,6 +34,8 @@ export type DashboardData = {
   activeDuoCount: number;
   maxActiveDuos: number;
   canFormMoreDuos: boolean;
+  /** `duo_pause_max_days` uit platform_config. */
+  pauseMaxDays: number;
 };
 
 /** Vorm van GET /api/duos/[id]/rating-history (nieuwste eerst). */

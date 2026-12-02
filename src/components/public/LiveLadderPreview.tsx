@@ -9,12 +9,13 @@ import { DuoAvatar } from "@/components/app/DuoAvatar";
 import { RankBadge } from "@/components/app/RankBadge";
 import { TierBadge } from "@/components/app/TierBadge";
 import { formatRating } from "@/components/app/format";
+import { RegionLaunchCard, type RegionLaunchJson } from "@/components/app/RegionLaunchCard";
 import { fadeUp, staggerList } from "@/components/app/motion";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { groupTopByTier, type PreviewEntry } from "./landing-data";
 
-type Region = { id: string; name: string; slug: string };
+type Region = { id: string; name: string; slug: string; launch?: RegionLaunchJson };
 type LadderResponse = { region: Region; ladder: PreviewEntry[]; tierSize: number };
 
 type State =
@@ -65,6 +66,7 @@ export function LiveLadderPreview({ className }: { className?: string }) {
   }, [slug, attempt]);
 
   const regionName = state.status === "ready" ? state.data.region.name : regions?.find((r) => r.slug === slug)?.name;
+  const launch = regions?.find((r) => r.slug === slug)?.launch;
 
   return (
     <section
@@ -100,6 +102,10 @@ export function LiveLadderPreview({ className }: { className?: string }) {
           </label>
         ) : null}
       </div>
+
+      {launch && !launch.isOpen && regionName ? (
+        <RegionLaunchCard launch={launch} regionName={regionName} className="m-3 mb-0" />
+      ) : null}
 
       {state.status === "loading" ? (
         <div role="status" aria-busy="true" className="flex flex-col">

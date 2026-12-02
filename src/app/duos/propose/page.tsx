@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
 import { apiFetch, ApiError } from "@/lib/client/api";
 import { getStoredToken } from "@/lib/client/session";
 
-type Region = { id: string; name: string; slug: string };
+type Region = { id: string; name: string; slug: string; launch?: { isOpen: boolean } };
 
 const CATEGORY_OPTIONS: { value: DuoCategory | ""; label: string }[] = [
   { value: "", label: "Geen" },
@@ -147,7 +147,7 @@ export default function ProposeDuoPage() {
             >
               {regions.map((region) => (
                 <option key={region.id} value={region.slug}>
-                  {region.name}
+                  {region.launch && !region.launch.isOpen ? `${region.name} (opent binnenkort)` : region.name}
                 </option>
               ))}
             </NativeSelect>

@@ -44,6 +44,9 @@ const KEYS: Record<string, KeyMeta> = {
   notification_response_deadline_lead_hours: { group: "notifications", label: "Herinnering vóór reactietermijn" },
   max_active_duos_per_user: { group: "duos", label: "Maximum actieve duo's per speler" },
   duo_dissolution_cooldown_days: { group: "duos", label: "Cooldown na ontbinding" },
+  duo_pause_max_days: { group: "duos", label: "Maximale pauze" },
+  duo_pause_cooldown_days: { group: "duos", label: "Wachttijd tussen pauzes" },
+  founding_duo_count: { group: "duos", label: "Founding Duo: eerste inschrijvingen per regio" },
   login_max_attempts: { group: "security", label: "Maximum mislukte inlogpogingen" },
   login_lockout_minutes: { group: "security", label: "Blokkeerduur na te veel pogingen" },
   availability_api_rate_limit_per_minute: { group: "security", label: "API-limiet" },
@@ -65,6 +68,7 @@ export function unitFor(key: string, value: string): string | null {
     return "punten";
   if (key === "placement_max_matches") return one ? "wedstrijd" : "wedstrijden";
   if (key === "placement_challenge_tiers_up") return one ? "tier" : "tiers";
+  if (key === "founding_duo_count") return one ? "duo" : "duo's";
   if (key.includes("_multiplier")) return "×";
   return null;
 }

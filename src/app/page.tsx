@@ -1,8 +1,9 @@
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
-import { CalendarClock, Gauge, Layers, Scale, TimerReset, Users } from "lucide-react";
+import { BadgeCheck, CalendarClock, Gauge, Layers, PauseCircle, Rocket, Scale, Share2, TimerReset, Users } from "lucide-react";
 import { Page } from "@/components/app/Page";
 import { Button } from "@/components/ui/button";
+import { Details } from "@/components/public/InfoBlocks";
 import { EloDemo } from "@/components/public/EloDemo";
 import { LiveLadderPreview } from "@/components/public/LiveLadderPreview";
 import { RedirectIfSignedIn } from "@/components/public/RedirectIfSignedIn";
@@ -14,11 +15,11 @@ const STEPS: { title: string; body: string }[] = [
   },
   {
     title: "Daag uit in je tier",
-    body: "Kies op de ladder een duo uit dezelfde regio en tier. Dat duo accepteert of weigert binnen de reactietermijn.",
+    body: "Kies op de ladder een duo uit dezelfde regio en tier. Nieuwe duo's mogen in hun eerste wedstrijden ook hogere tiers uitdagen, zodat je snel op je echte niveau staat.",
   },
   {
-    title: "Speel en geef de uitslag door",
-    body: "Speel binnen de speeltermijn. Eén duo vult de sets in, het andere bevestigt de uitslag.",
+    title: "Spreek af en speel",
+    body: "Boek een baan zoals je gewend bent, bij je club of via een boekingsapp. Eén duo vult de sets in, het andere bevestigt de uitslag.",
   },
   {
     title: "Zie je rating bewegen",
@@ -30,12 +31,17 @@ const RULES: { icon: LucideIcon; title: string; body: string }[] = [
   {
     icon: Layers,
     title: "Tiers houden het spannend",
-    body: "De ladder is verdeeld in tiers van een vast aantal ratingpunten. Je daagt alleen duo's uit je eigen tier uit, dus elke wedstrijd is er een tegen je eigen niveau.",
+    body: "De ladder is verdeeld in tiers van een vast aantal ratingpunten. Je daagt duo's uit je eigen tier uit, dus elke wedstrijd is er een tegen je eigen niveau. Alleen nieuwe duo's mogen in hun plaatsingsperiode hoger mikken.",
   },
   {
     icon: TimerReset,
     title: "Geaccepteerd is afgesproken",
-    body: "Wie een uitdaging laat verlopen of een geaccepteerde wedstrijd niet speelt, krijgt een vaste puntenstraf. Die staat los van de ELO-rating en is in de historie apart gemarkeerd.",
+    body: "Wie een uitdaging laat verlopen of een geaccepteerde wedstrijd niet speelt, krijgt een vaste puntenstraf. Die staat los van de ELO-rating en is in de historie apart gemarkeerd. Lukt het niet op tijd? Vraag in onderling overleg uitstel aan.",
+  },
+  {
+    icon: PauseCircle,
+    title: "Even niet? Zet je duo op pauze",
+    body: "Vakantie, een blessure of competitieseizoen: zet je duo een paar weken op pauze. Je kunt dan niet uitgedaagd worden, loopt geen straf op en je rating blijft staan.",
   },
   {
     icon: Scale,
@@ -56,6 +62,55 @@ const RULES: { icon: LucideIcon; title: string; body: string }[] = [
     icon: CalendarClock,
     title: "Beschikbaarheid delen",
     body: "Geef aan wanneer jullie kunnen spelen, met vaste dagdelen of eigen tijden, eenmalig of elke week. Zo vind je na een uitdaging snel een moment.",
+  },
+];
+
+const LAUNCH: { icon: LucideIcon; title: string; body: string }[] = [
+  {
+    icon: Rocket,
+    title: "Teller en openingsdatum",
+    body: "Op de ladder zie je hoeveel duo's er al zijn, hoeveel er nog nodig zijn en wanneer je regio uiterlijk opengaat.",
+  },
+  {
+    icon: Share2,
+    title: "Deel je groepslink",
+    body: "Je krijgt een persoonlijke link voor de app-groep van je club of vriendengroep. Hoe meer duo's, hoe eerder het begint.",
+  },
+  {
+    icon: BadgeCheck,
+    title: "Word Founding Duo",
+    body: "De eerste duo's van een regio krijgen het label Founding Duo op de ladder. Dat label houd je.",
+  },
+];
+
+const FAQ: { q: string; a: string }[] = [
+  {
+    q: "Wat kost het?",
+    a: "Niets. Je hebt alleen een browser nodig, er is geen app om te installeren.",
+  },
+  {
+    q: "Moet ik lid zijn van een club of KNLTB?",
+    a: "Nee. De ladder staat los van verenigingen. Je speelt waar je wilt; de baan boek je zelf, zoals je gewend bent.",
+  },
+  {
+    q: "Ik heb al een KNLTB-speelsterkte. Begin ik dan onderaan?",
+    a: "Nee. Vul je speelsterkte in op je profiel; die bepaalt hoe hoog een nieuw duo begint. Daarna telt alleen wat je speelt, en in je plaatsingsperiode mag je ook hogere tiers uitdagen.",
+  },
+  {
+    q: "Wat als iemand een verkeerde uitslag invult?",
+    a: "Elke uitslag moet door het andere duo bevestigd worden. Klopt hij niet, open dan een geschil; een beheerder beslist.",
+  },
+  {
+    q: "Ik speel al competitie of ga op vakantie. Krijg ik dan straf?",
+    a: "Nee, als je je duo op pauze zet. Een gepauzeerd duo kan niet uitgedaagd worden. Lukt een afgesproken wedstrijd niet op tijd, vraag dan samen uitstel aan.",
+  },
+  {
+    q: "Ik heb geen vaste partner.",
+    a: "Je speelt altijd als duo. Speel je met verschillende mensen, maak dan meerdere duo's: elk duo heeft een eigen rating en plek.",
+  },
+  {
+    q: "Wanneer gaat mijn regio open?",
+    a: "Zodra er genoeg duo's zijn, of uiterlijk op de openingsdatum die je op de ladder ziet. Je kunt je nu al inschrijven en een duo vormen.",
   },
 ];
 
@@ -129,6 +184,30 @@ export default function Home() {
         </ol>
       </section>
 
+      {/* Lancering: panelfeedback "kip-en-ei" (akkoord PO 2026-12-02). */}
+      <section aria-labelledby="lancering-title" className="flex flex-col gap-6">
+        <div className="flex max-w-2xl flex-col gap-2">
+          <h2 id="lancering-title" className="font-display text-[2rem] leading-none font-bold sm:text-[2.5rem]">
+            Een regio gaat pas open als hij vol genoeg is
+          </h2>
+          <p className="text-muted-foreground">
+            Een lege ladder is niks aan. Daarom schrijf je je nu al in, en gaat je regio open zodra er genoeg duo&apos;s
+            zijn, of uiterlijk op een vaste datum. Zo heb je vanaf dag één tegenstanders op je niveau.
+          </p>
+        </div>
+        <ul className="grid gap-x-8 sm:grid-cols-3">
+          {LAUNCH.map(({ icon: Icon, title, body }) => (
+            <li key={title} className="flex gap-4 border-t py-5">
+              <Icon aria-hidden className="mt-0.5 size-5 shrink-0 text-primary" />
+              <div className="flex flex-col gap-1">
+                <h3 className="font-display text-lg leading-tight font-bold">{title}</h3>
+                <p className="text-sm text-muted-foreground">{body}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       {/* Rekenvoorbeeld met de echte ratingformule. */}
       <section aria-labelledby="elo-title" className="flex flex-col gap-6">
         <div className="flex max-w-2xl flex-col gap-2">
@@ -170,6 +249,23 @@ export default function Home() {
         </ul>
       </section>
 
+      {/* Twijfels: de bezwaren uit het kopers-panel, beantwoord. */}
+      <section aria-labelledby="faq-title" className="flex flex-col gap-6">
+        <div className="flex max-w-2xl flex-col gap-2">
+          <h2 id="faq-title" className="font-display text-[2rem] leading-none font-bold sm:text-[2.5rem]">
+            Twijfels?
+          </h2>
+          <p className="text-muted-foreground">De vragen die we het vaakst horen.</p>
+        </div>
+        <div className="flex max-w-3xl flex-col gap-2">
+          {FAQ.map(({ q, a }) => (
+            <Details key={q} summary={q}>
+              <p>{a}</p>
+            </Details>
+          ))}
+        </div>
+      </section>
+
       {/* Slot-CTA */}
       <section
         aria-labelledby="cta-title"
@@ -180,7 +276,8 @@ export default function Home() {
             Klaar voor je eerste uitdaging?
           </h2>
           <p className="text-muted-foreground">
-            Maak een account aan en nodig je partner uit. Zodra die accepteert, staan jullie op de ladder.
+            Maak een account aan en nodig je partner uit. Zodra die accepteert, staan jullie op de ladder. Gratis, in je
+            browser.
           </p>
         </div>
         <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
