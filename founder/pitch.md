@@ -1,6 +1,6 @@
-PadelDuel: een online regioladder voor padelduo's, nu live in regio Zwolle (padelduel.vercel.app, werkt in de browser, geen app nodig).
-Jij en je partner krijgen als duo een eigen rating. Speel je met meerdere partners, dan heeft elke combinatie zijn eigen rating en positie.
-Je daagt duo's van jullie niveau (dezelfde rating-tier) uit, ook van andere clubs. De baan boek je zelf, gewoon bij je club of via Playtomic.
-Een uitdaging moet binnen 5 dagen beantwoord en binnen 14 dagen gespeeld worden; wie dat niet doet krijgt een kleine vaste puntenaftrek. Uitstel kan met wederzijds akkoord, een betwiste uitslag beoordeelt een beheerder.
-Gratis: inschrijven, uitdagen, uitslagen invoeren en de ladder bekijken kost niets. Prijzen hieronder gaan over wat je per maand zou willen betalen voor een eventueel extra pakket (uitgebreide statistieken, scouting van tegenstanders), in euro.
-"Kopen" betekent hier: je schrijft je deze maand met je partner in en speelt je eerste uitdaging.
+PadelDuel: een gratis online ladder voor padelduo's in regio Zwolle (werkt in de browser, geen app). De ladder gaat pas open als er 400 duo's ingeschreven staan; tot die tijd speel je niets en heb je geen enkele verplichting. Op de site zie je de teller oplopen.
+Schrijf je in met je vaste partner, of nodig met één link je hele WhatsApp-groep of club uit, want hoe sneller de teller vol is, hoe eerder jullie spelen. Speel je met meerdere partners, dan krijgt elke combinatie een eigen rating. De eerste 250 duo's krijgen het blijvende label "Founding Duo"; de ladder gaat open op een openingsavond voor alle ingeschreven duo's.
+Daarna daag je duo's van jullie niveau uit, ook van andere clubs. Tijdens je eerste 10 wedstrijden mag je ook tot 2 rating-tiers hoger uitdagen. Heb je een KNLTB-speelsterkte, dan telt die mee in je startrating.
+Een uitslag telt pas als de tegenstander hem bevestigt. Een uitdaging beantwoord je binnen 5 dagen en speel je binnen 14 dagen; uitstel kan als beide duo's akkoord zijn; wie wegduikt krijgt een kleine vaste puntenaftrek. De baan boek je zelf, gewoon bij je club of via Playtomic.
+Inschrijven, uitdagen, uitslagen en de ladder zijn gratis. Prijzen hieronder gaan over wat je per maand zou willen betalen voor een eventueel extra pakket (uitgebreide statistieken, scouting van tegenstanders), in euro.
+"Kopen" betekent hier: je schrijft je deze maand met je partner in en bent van plan je eerste uitdaging te spelen in de eerste week nadat de ladder opengaat.

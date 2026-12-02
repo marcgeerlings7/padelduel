@@ -1,0 +1,13 @@
+{
+  "id": "P008",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "Inschrijven kost niks en dit is precies wat we willen: eindelijk zwart op wit of wij beter zijn dan onze vaste tegenstanders. Ik stuur de link meteen naar die vrienden, dan moeten ze wel.",
+  "objection": "Tijdens de KNLTB-competitie in voorjaar en najaar zit mijn agenda vol, dan wil ik geen puntenaftrek omdat het binnen 14 dagen niet lukt en de ander geen uitstel geeft. En ik twijfel of die 400 duo's in Zwolle er ooit komen.",
+  "would_change_my_mind": "Als de ladder na een paar maanden nog lang niet bij de 400 zit, of als blijkt dat je tijdens competitieweken toch gestraft wordt, haak ik af.",
+  "price_too_cheap": 1,
+  "price_cheap": 2,
+  "price_expensive": 4,
+  "price_too_expensive": 6
+}
