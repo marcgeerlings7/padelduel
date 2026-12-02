@@ -14,6 +14,7 @@ import {
   Trophy,
   UserCog,
   Gauge,
+  Rocket,
   UserRound,
   Users,
   type LucideIcon,
@@ -56,6 +57,7 @@ const ADMIN_LINKS: NavLink[] = [
   { href: "/admin/platform-config", label: "Platform config", icon: SlidersHorizontal },
   { href: "/admin/users", label: "Gebruikers", icon: UserCog },
   { href: "/admin/start-ratings", label: "Startratings", icon: Gauge },
+  { href: "/admin/regions", label: "Lancering", icon: Rocket },
 ];
 
 /** Tabs die op mobiel direct in de onderbalk staan; de rest zit onder "Meer". */
