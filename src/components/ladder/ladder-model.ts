@@ -1,3 +1,5 @@
+import type { BadgeId } from "@/lib/badges/definitions";
+
 /**
  * Pure helpers (geen React/DOM) voor de ladder- en dashboardweergave.
  * Tier en positie komen altijd uit de API — hier wordt alleen gegroepeerd
@@ -27,6 +29,8 @@ export type LadderRow = {
   isFoundingDuo?: boolean;
   /** Afgeleid uit paused_until: kan nu niet uitgedaagd worden. */
   isPaused?: boolean;
+  /** De zeldzaamste badges van de spelers van dit duo (max. 3, verzoek PO 2026-12-02). */
+  badges?: BadgeId[];
 };
 
 export type TierGroup<T extends { tier: number }> = { tier: number; entries: T[] };

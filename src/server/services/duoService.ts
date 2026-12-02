@@ -10,6 +10,7 @@ import { publicDisplayName } from "@/lib/profile/displayName";
 import { getLadderPositions } from "@/server/services/ladderService";
 import type { DuoCategoryName } from "@/lib/duo/validation";
 import { isDuoPaused } from "@/lib/duo/pause";
+import { duosSharingMemberWith } from "@/lib/duo/sharedMember";
 import { isRegionOpen } from "@/lib/region/launch";
 import { tryOpenRegionSafely } from "@/server/services/regionLaunchService";
 
@@ -280,6 +281,24 @@ export async function listMyDuos(userId: string) {
   const ladders = new Map(
     await Promise.all(regionIds.map(async (regionId) => [regionId, await getLadderPositions(regionId)] as const)),
   );
+  // Niet tegen jezelf spelen (verzoek PO 2026-12-02): welke duo's delen een
+  // speler met elk eigen duo? Alleen id's, geen persoonsgegevens.
+  const ownMembers =
+    duos.length === 0
+      ? []
+      : await prisma.duoMembership.findMany({
+          where: { duoId: { in: duos.map((d) => d.id) }, leftAt: null },
+          select: { userId: true, duoId: true },
+        });
+  const playerIds = Array.from(new Set(ownMembers.map((m) => m.userId)));
+  const relatedMembers =
+    playerIds.length === 0
+      ? []
+      : await prisma.duoMembership.findMany({
+          where: { userId: { in: playerIds }, leftAt: null, duo: { isActive: true } },
+          select: { userId: true, duoId: true },
+        });
+  const allMembers = [...ownMembers, ...relatedMembers];
   const now = new Date();
   return duos.map((duo) => {
     const ladder = ladders.get(duo.regionId) ?? [];
@@ -302,6 +321,8 @@ export async function listMyDuos(userId: string) {
       /** Regio-lancering: false zolang de regio in pre-launch staat. */
       regionOpen: isRegionOpen(duo.region),
       isFoundingDuo: entry?.isFoundingDuo ?? false,
+      /** Duo's met een speler van dit duo erin: die kan dit duo niet uitdagen. */
+      sharedPlayerDuoIds: duosSharingMemberWith(allMembers, duo.id),
     };
   });
 }

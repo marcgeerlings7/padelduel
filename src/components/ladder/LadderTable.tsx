@@ -4,6 +4,8 @@ import { Swords } from "lucide-react";
 import { DuoAvatar } from "@/components/app/DuoAvatar";
 import { formatRating } from "@/components/app/format";
 import { RankBadge } from "@/components/app/RankBadge";
+import { BadgeIcon } from "@/components/badges/BadgeIcon";
+import { BADGES, type BadgeId } from "@/lib/badges/definitions";
 import { TierBadge } from "@/components/app/TierBadge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -16,6 +18,8 @@ const dateFormatter = new Intl.DateTimeFormat("nl-NL", {
   year: "numeric",
 });
 
+const BADGE_NAMES = new Map<BadgeId, string>(BADGES.map((b) => [b.id, b.name]));
+
 function hasNoRecord(entry: LadderRow): boolean {
   return entry.wins + entry.losses === 0 && entry.reliability.total === 0;
 }
@@ -27,6 +31,8 @@ export type ChallengeState = {
   busy: boolean;
   /** Uitdagen kan nu helemaal niet (regio in pre-launch of eigen duo gepauzeerd): reden als tooltip. */
   blockedReason?: string | null;
+  /** Duo's die een speler delen met het uitdagende duo: niet tegen jezelf spelen. */
+  sharedPlayerDuoIds?: ReadonlySet<string>;
   /** Duo-id waarvoor nu een uitdaging wordt verstuurd. */
   pendingId: string | null;
   onChallenge: (duoId: string, duoName: string) => void;
@@ -112,7 +118,11 @@ export function LadderTable({
                 const isOwn = ownDuoIds.has(entry.id);
                 const isFirst = index === 0;
                 const canChallenge =
-                  Boolean(actingDuo) && !isOwn && !entry.isPaused && (isActingTier || isPlacementTier);
+                  Boolean(actingDuo) &&
+                  !isOwn &&
+                  !entry.isPaused &&
+                  !challenge.sharedPlayerDuoIds?.has(entry.id) &&
+                  (isActingTier || isPlacementTier);
                 const cell = cn(
                   "border-t align-middle",
                   isFirst ? "border-t-foreground/15 pt-9 pb-3" : "py-3",
@@ -211,6 +221,8 @@ export function LadderTable({
                                 <span className="sr-only">Founding Duo</span>
                               </span>
                             ) : null}
+                            {/* Badges: vanaf sm achter de naam, mobiel op de meta-regel. */}
+                            <LadderBadges badges={entry.badges} className="hidden sm:flex" />
                           </p>
                           {/* Meta-regel: alleen mobiel (vanaf sm eigen kolommen). */}
                           <p className="flex items-center gap-2 text-xs text-muted-foreground sm:hidden">
@@ -236,6 +248,7 @@ export function LadderTable({
                                 )}
                               </>
                             )}
+                            <LadderBadges badges={entry.badges} className="flex" />
                           </p>
                         </div>
                       </div>
@@ -292,5 +305,19 @@ export function LadderTable({
         })}
       </table>
     </div>
+  );
+}
+
+function LadderBadges({ badges, className }: { badges?: BadgeId[]; className?: string }) {
+  if (!badges || badges.length === 0) return null;
+  return (
+    <span className={cn("shrink-0 items-center gap-0.5", className)}>
+      {badges.map((id) => (
+        <span key={id} title={BADGE_NAMES.get(id)}>
+          <BadgeIcon id={id} earned size="xs" />
+        </span>
+      ))}
+      <span className="sr-only">Badges: {badges.map((id) => BADGE_NAMES.get(id)).join(", ")}</span>
+    </span>
   );
 }

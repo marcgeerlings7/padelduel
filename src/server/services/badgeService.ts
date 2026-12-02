@@ -199,3 +199,35 @@ export async function getPlayerBadges(userId: string): Promise<PlayerBadges> {
     stats: own.stats,
   };
 }
+
+/** Hoeveel badges per duo op de ladder (de zeldzaamste eerst). */
+export const LADDER_BADGE_LIMIT = 3;
+
+/**
+ * Badges zichtbaar voor anderen (verzoek PO 2026-12-02): per duo de
+ * zeldzaamste badges van de actieve spelers samen. Founding Duo staat al als
+ * eigen label op de ladder en wordt hier overgeslagen.
+ */
+export async function getDuoBadgeHighlights(duoIds: string[]): Promise<Map<string, BadgeId[]>> {
+  const result = new Map<string, BadgeId[]>();
+  if (duoIds.length === 0) return result;
+  const [overview, memberships] = await Promise.all([
+    cachedOverview(),
+    prisma.duoMembership.findMany({ where: { duoId: { in: duoIds }, leftAt: null }, select: { duoId: true, userId: true } }),
+  ]);
+  const rarity = (id: BadgeId) => (overview.players > 0 ? overview.counts[id] / overview.players : 1);
+  for (const duoId of duoIds) {
+    const earned = new Set<BadgeId>();
+    for (const m of memberships) {
+      if (m.duoId !== duoId) continue;
+      for (const id of overview.byUser[m.userId]?.earned ?? []) if (id !== "founding") earned.add(id);
+    }
+    result.set(
+      duoId,
+      Array.from(earned)
+        .sort((a, b) => rarity(a) - rarity(b) || BADGE_IDS.indexOf(a) - BADGE_IDS.indexOf(b))
+        .slice(0, LADDER_BADGE_LIMIT),
+    );
+  }
+  return result;
+}

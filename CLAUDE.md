@@ -62,7 +62,7 @@ input-validatie, transacties waar consistentie vereist is.
   eigen seed-data (zie scripts/seed.ts: regio Zwolle is voor e2e 08–11) zodat
   specs elkaar niet beïnvloeden; selecteer op rol/label/tekst, niet op stylingklassen.
   (Regio Zwijndrecht + users 38–43 / duo's 19–21 zijn voor e2e 13; users 44–51 / duo's 22–25
-  en challenges 9–13 voor e2e 14.)
+  en challenges 9–13 voor e2e 14; users 52–56 / duo's 26–28 voor e2e 15.)
 - Gebruik de bestaande Prisma-modellen; wijzig het schema alleen na expliciete instructie.
   Een al toegepaste migratie wordt nooit achteraf gewijzigd — altijd een nieuwe migratie
   (config-rijen voor `platform_config` ook via een (data-)migratie).
@@ -120,6 +120,9 @@ input-validatie, transacties waar consistentie vereist is.
   automatische signalen voor beheerders (`/admin/signals`, afgeleid, niets opgeslagen) en
   badges per SPELER, volledig afgeleid uit de historie (`/api/me/badges`, kort gecachet).
   Details: /docs/Technical_Debt.md ("QR-check-in, signalen & badges").
+- Niet tegen jezelf spelen & badges op de ladder (verzoek PO 2026-12-02, geen schemawijziging): een duo
+  kan geen duo uitdagen waarmee het een speler deelt (`shared_player`); de ladder toont per duo max. 3
+  badges van de leden. Details: /docs/Technical_Debt.md ("Niet tegen jezelf spelen & badges op de ladder").
 - Post-v1 + KNLTB-aanvullingen + Court-redesign: gebouwd, gemerged en live op
   2026-09-29 (498 unit tests, 16 e2e-specs groen). Details, beslissingen en
   restrisico's: /docs/Technical_Debt.md (secties "Post-v1", "KNLTB-aanvullingen",
