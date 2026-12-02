@@ -11,7 +11,8 @@
  * met geaccepteerde challenges) voor de walkover/opgave/uitstel-scenario's,
  * plus users 28-37 / duo's 14-18 voor startrating & plaatsing (e2e 11), en
  * regio Zwijndrecht (pre-launch) + users 38-43 / duo's 19-21 voor lancering,
- * pauze en groepslink (e2e 13).
+ * pauze en groepslink (e2e 13), en users 44-51 / duo's 22-25 voor QR-check-in,
+ * signalen en badges (e2e 14).
  */
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
@@ -619,7 +620,120 @@ async function main() {
     }
   }
 
-  console.log(`Seed klaar: 3 regio's, 43 users, 1 admin, ${duoIds.length} actieve duo's.`);
+  // ---------------------------------------------------------------------
+  // 9) QR-check-in, signalen en badges (akkoord PO 2026-12-02, e2e 14).
+  //    Regio Zwolle, tier 10/11 (buiten bereik van e2e 11), users 44-51:
+  //    - QR Queens (44/45) vs. Scan Squad (46/47): geaccepteerde challenge 9
+  //      → inchecken met de code.
+  //    - Pomp Partners (48/49) vs. Punt Pakkers (50/51): vier bevestigde
+  //      wedstrijden, om beurten gewonnen, zonder check-in → signaal "hoog".
+  // ---------------------------------------------------------------------
+  const CHECKIN_USERS: Array<[number, string]> = [
+    [44, "Quinty Code"],
+    [45, "Ruben Rooster"],
+    [46, "Sanne Scan"],
+    [47, "Tim Teller"],
+    [48, "Uma Pomp"],
+    [49, "Vince Punt"],
+    [50, "Wies Pakker"],
+    [51, "Xander Ruil"],
+  ];
+  for (const [n, displayName] of CHECKIN_USERS) {
+    await prisma.user.upsert({
+      where: { id: userId(n) },
+      update: { displayName },
+      create: {
+        id: userId(n),
+        email: `user${n}@example.com`,
+        displayName,
+        passwordHash,
+        role: "USER",
+        isActive: true,
+        activatedAt: new Date(),
+      },
+    });
+  }
+  const CHECKIN_DUOS: Array<{ n: number; name: string; members: [number, number]; rating: number }> = [
+    { n: 22, name: "QR Queens", members: [44, 45], rating: 1120 },
+    { n: 23, name: "Scan Squad", members: [46, 47], rating: 1110 },
+    { n: 24, name: "Pomp Partners", members: [48, 49], rating: 1010 },
+    { n: 25, name: "Punt Pakkers", members: [50, 51], rating: 1000 },
+  ];
+  for (const duo of CHECKIN_DUOS) {
+    const [a, b] = duo.members;
+    const data = {
+      name: duo.name,
+      regionId: zwolle.id,
+      memberPairKey: memberPairKey(userId(a), userId(b)),
+      isActive: true,
+      currentRating: duo.rating,
+      matchesPlayed: 4,
+    };
+    await prisma.duo.upsert({ where: { id: duoId(duo.n) }, update: data, create: { id: duoId(duo.n), ...data } });
+    duoIds.push(duoId(duo.n));
+  }
+  await prisma.duoMembership.deleteMany({ where: { duoId: { in: CHECKIN_DUOS.map((d) => duoId(d.n)) } } });
+  for (const duo of CHECKIN_DUOS) {
+    for (const member of duo.members) {
+      // Lid sinds een maand, zodat de oude wedstrijden hieronder meetellen.
+      await prisma.duoMembership.create({ data: { userId: userId(member), duoId: duoId(duo.n), joinedAt: daysAgo(30) } });
+    }
+  }
+  await prisma.challenge.upsert({
+    where: { id: challengeId(9) },
+    update: {},
+    create: {
+      id: challengeId(9),
+      challengerDuoId: duoId(22),
+      challengedDuoId: duoId(23),
+      status: "ACCEPTED",
+      createdAt: daysAgo(3),
+      responseDeadline: daysAgo(1),
+      respondedAt: daysAgo(2),
+      acceptedAt: daysAgo(2),
+      matchDeadline: daysFromNow(5),
+    },
+  });
+  const PUMP_MATCHES = [
+    { n: 10, challenger: 24, challenged: 25, score: "6-2,6-3", days: 8 },
+    { n: 11, challenger: 25, challenged: 24, score: "6-1,6-4", days: 6 },
+    { n: 12, challenger: 24, challenged: 25, score: "6-3,6-2", days: 4 },
+    { n: 13, challenger: 25, challenged: 24, score: "6-4,6-2", days: 2 },
+  ];
+  for (const pm of PUMP_MATCHES) {
+    await prisma.challenge.upsert({
+      where: { id: challengeId(pm.n) },
+      update: {},
+      create: {
+        id: challengeId(pm.n),
+        challengerDuoId: duoId(pm.challenger),
+        challengedDuoId: duoId(pm.challenged),
+        status: "COMPLETED",
+        createdAt: daysAgo(pm.days + 1),
+        responseDeadline: daysAgo(pm.days),
+        respondedAt: daysAgo(pm.days + 1),
+        acceptedAt: daysAgo(pm.days + 1),
+        matchDeadline: daysFromNow(3),
+      },
+    });
+    await prisma.match.upsert({
+      where: { id: matchId(pm.n) },
+      update: {},
+      create: {
+        id: matchId(pm.n),
+        challengeId: challengeId(pm.n),
+        scoreRaw: pm.score,
+        status: "COMPLETED",
+        submittedBy: userId(pm.challenger === 24 ? 48 : 50),
+        confirmedBy: userId(pm.challenger === 24 ? 50 : 48),
+        submittedAt: daysAgo(pm.days),
+        confirmedAt: daysAgo(pm.days),
+        autoConfirmDeadline: daysAgo(pm.days - 1),
+      },
+    });
+  }
+
+  console.log(`Seed klaar: 3 regio's, 51 users, 1 admin, ${duoIds.length} actieve duo's.`);
   console.log(
     "Demo-scenario user1@example.com: rating-historie, openstaande challenges, open dispute, openstaande duo-uitnodiging.",
   );

@@ -13,6 +13,7 @@ import { DuoCard, type HistoryState } from "@/components/dashboard/DuoCard";
 import { InvitationsPanel } from "@/components/dashboard/InvitationsPanel";
 import { DisplayNameBanner } from "@/components/profile/DisplayNameBanner";
 import { ReferralCard } from "@/components/dashboard/ReferralCard";
+import { BadgeStrip } from "@/components/badges/BadgesCard";
 import type { DashboardData, InvitationsData, RatingHistoryRow } from "@/components/dashboard/types";
 import { apiFetch, ApiError } from "@/lib/client/api";
 import { getStoredToken } from "@/lib/client/session";
@@ -144,6 +145,8 @@ export default function DashboardPage() {
           ))}
         </div>
       ) : null}
+
+      {data && hasDuos ? <BadgeStrip /> : null}
 
       {data || error ? <InvitationsPanel data={invitations} /> : null}
 

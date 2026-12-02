@@ -140,10 +140,10 @@ model PlatformConfig {
 }
 
 model Region {
-  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  name      String   @db.VarChar(100)
-  slug      String   @unique @db.VarChar(100)
-  createdAt DateTime @default(now()) @map("created_at")
+  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name            String    @db.VarChar(100)
+  slug            String    @unique @db.VarChar(100)
+  createdAt       DateTime  @default(now()) @map("created_at")
   // Lancering (akkoord PO 2026-12-02): open = launchedAt != null (afgeleid).
   // In pre-launch opent de regio bij launchThreshold actieve duo's of uiterlijk
   // op launchDeadline (job + direct na het aanmaken van een duo). CHECK-
@@ -240,6 +240,7 @@ model Duo {
   memberships            DuoMembership[]
   challengesAsChallenger Challenge[]             @relation("ChallengeChallenger")
   challengesAsChallenged Challenge[]             @relation("ChallengeChallenged")
+  checkInCodes           Challenge[]             @relation("ChallengeCheckInCodeDuo")
   ratingHistory          RatingHistory[]
   availability           DuoAvailability[]
   invitation             DuoInvitation?
@@ -305,24 +306,35 @@ model DuoInvitation {
 }
 
 model Challenge {
-  id               String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  challengerDuoId  String          @map("challenger_duo_id") @db.Uuid
-  challengedDuoId  String          @map("challenged_duo_id") @db.Uuid
-  status           ChallengeStatus @default(PENDING)
-  createdAt        DateTime        @default(now()) @map("created_at")
-  responseDeadline DateTime        @map("response_deadline")
-  respondedAt      DateTime?       @map("responded_at")
-  acceptedAt       DateTime?       @map("accepted_at")
-  matchDeadline    DateTime?       @map("match_deadline")
+  id                   String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  challengerDuoId      String          @map("challenger_duo_id") @db.Uuid
+  challengedDuoId      String          @map("challenged_duo_id") @db.Uuid
+  status               ChallengeStatus @default(PENDING)
+  createdAt            DateTime        @default(now()) @map("created_at")
+  responseDeadline     DateTime        @map("response_deadline")
+  respondedAt          DateTime?       @map("responded_at")
+  acceptedAt           DateTime?       @map("accepted_at")
+  matchDeadline        DateTime?       @map("match_deadline")
+  // QR-check-in (akkoord PO 2026-12-02): "baanbevestigd" = checkedInAt != null
+  // (afgeleid). De code is kortlevend; lat/lng van de aanmaker worden na de
+  // scan gewist, alleen checkInNearby blijft.
+  checkInCode          String?         @unique @map("check_in_code") @db.VarChar(8)
+  checkInCodeExpiresAt DateTime?       @map("check_in_code_expires_at")
+  checkInCodeDuoId     String?         @map("check_in_code_duo_id") @db.Uuid
+  checkInLat           Float?          @map("check_in_lat")
+  checkInLng           Float?          @map("check_in_lng")
+  checkedInAt          DateTime?       @map("checked_in_at")
+  checkInNearby        Boolean?        @map("check_in_nearby")
 
-  challengerDuo Duo                     @relation("ChallengeChallenger", fields: [challengerDuoId], references: [id])
-  challengedDuo Duo                     @relation("ChallengeChallenged", fields: [challengedDuoId], references: [id])
+  checkInCodeDuo Duo?                    @relation("ChallengeCheckInCodeDuo", fields: [checkInCodeDuoId], references: [id], onDelete: SetNull)
+  challengerDuo  Duo                     @relation("ChallengeChallenger", fields: [challengerDuoId], references: [id])
+  challengedDuo  Duo                     @relation("ChallengeChallenged", fields: [challengedDuoId], references: [id])
   // 1:n sinds post-v1 (replay na een voided match); hooguit één niet-voided
   // match per challenge (partial unique index, zie Match.challengeId).
-  matches       Match[]
-  dispute       Dispute?
-  ratingHistory RatingHistory[]
-  postponements ChallengePostponement[]
+  matches        Match[]
+  dispute        Dispute?
+  ratingHistory  RatingHistory[]
+  postponements  ChallengePostponement[]
 
   // FR-4.2: tier-restrictie wordt in de service-laag gevalideerd met de
   // ratings van beide duo's op aanmaakmoment, niet als DB-constraint.

@@ -61,7 +61,8 @@ input-validatie, transacties waar consistentie vereist is.
   `npm run test:e2e` reset die testdatabase eerst volledig. Nieuwe specs gebruiken
   eigen seed-data (zie scripts/seed.ts: regio Zwolle is voor e2e 08–11) zodat
   specs elkaar niet beïnvloeden; selecteer op rol/label/tekst, niet op stylingklassen.
-  (Regio Zwijndrecht + users 38–43 / duo's 19–21 zijn voor e2e 13.)
+  (Regio Zwijndrecht + users 38–43 / duo's 19–21 zijn voor e2e 13; users 44–51 / duo's 22–25
+  en challenges 9–13 voor e2e 14.)
 - Gebruik de bestaande Prisma-modellen; wijzig het schema alleen na expliciete instructie.
   Een al toegepaste migratie wordt nooit achteraf gewijzigd — altijd een nieuwe migratie
   (config-rijen voor `platform_config` ook via een (data-)migratie).
@@ -113,6 +114,12 @@ input-validatie, transacties waar consistentie vereist is.
   (`app_user.referral_code`/`referred_by_user_id`) en afgeleid label Founding Duo (eerste
   `founding_duo_count` inschrijvingen per regio). Plus herschreven landingspagina (FAQ) en
   /info. Details: /docs/Technical_Debt.md ("Lancering, pauze & groepslink").
+- QR-check-in, signalen & badges (akkoord PO 2026-12-02, incl. schemawijziging; "doe alles naar
+  productie"): kortlevende check-incode/QR per challenge, in te wisselen door het ANDERE duo
+  ("baanbevestigd" = `challenge.checked_in_at` afgeleid; locatie optioneel en niet bewaard),
+  automatische signalen voor beheerders (`/admin/signals`, afgeleid, niets opgeslagen) en
+  badges per SPELER, volledig afgeleid uit de historie (`/api/me/badges`, kort gecachet).
+  Details: /docs/Technical_Debt.md ("QR-check-in, signalen & badges").
 - Post-v1 + KNLTB-aanvullingen + Court-redesign: gebouwd, gemerged en live op
   2026-09-29 (498 unit tests, 16 e2e-specs groen). Details, beslissingen en
   restrisico's: /docs/Technical_Debt.md (secties "Post-v1", "KNLTB-aanvullingen",

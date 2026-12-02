@@ -98,11 +98,15 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Wat als iemand een verkeerde uitslag invult?",
-    a: "Elke uitslag moet door het andere duo bevestigd worden. Klopt hij niet, open dan een geschil; een beheerder beslist.",
+    a: "Elke uitslag moet door het andere duo bevestigd worden, en met een QR-check-in op de baan bewijzen jullie dat er echt gespeeld is. Klopt een uitslag niet, open dan een geschil; een beheerder beslist.",
   },
   {
     q: "Ik speel al competitie of ga op vakantie. Krijg ik dan straf?",
     a: "Nee, als je je duo op pauze zet. Een gepauzeerd duo kan niet uitgedaagd worden. Lukt een afgesproken wedstrijd niet op tijd, vraag dan samen uitstel aan.",
+  },
+  {
+    q: "Wat levert spelen me op, behalve rating?",
+    a: "Badges, zoals Reuzendoder, Comeback, On fire en Founding Duo. Ze horen bij jou als speler, dus je houdt ze ook als een duo stopt.",
   },
   {
     q: "Ik heb geen vaste partner.",

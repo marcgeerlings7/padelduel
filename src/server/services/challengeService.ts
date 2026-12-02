@@ -342,7 +342,19 @@ export async function listChallengesForDuo(duoId: string) {
         });
   const isActiveMember = new Set(activeChallengerMemberships.map((m) => `${m.duoId}:${m.userId}`));
 
-  return challenges.map(({ matches, ...challenge }) => {
+  const now = Date.now();
+  return challenges.map(({ matches, ...withCheckIn }) => {
+    // QR-check-in: de code is alleen zichtbaar voor het duo dat hem maakte
+    // (anders kan de tegenpartij op afstand "inchecken"); coördinaten nooit.
+    const challenge = omitCheckInSecrets(withCheckIn);
+    const ownActiveCode =
+      withCheckIn.checkInCode &&
+      withCheckIn.checkInCodeDuoId === duoId &&
+      withCheckIn.checkInCodeExpiresAt &&
+      withCheckIn.checkInCodeExpiresAt.getTime() > now
+        ? { code: withCheckIn.checkInCode, expiresAt: withCheckIn.checkInCodeExpiresAt }
+        : null;
+    const checkIn = { checkedInAt: withCheckIn.checkedInAt, nearby: withCheckIn.checkInNearby, ownActiveCode };
     const withSubmitterDuo = matches.map((match) => ({
       ...match,
       submittedByDuoId: isActiveMember.has(`${challenge.challengerDuoId}:${match.submittedBy}`)
@@ -353,6 +365,33 @@ export async function listChallengesForDuo(duoId: string) {
       ...challenge,
       match: withSubmitterDuo.find((m) => m.status !== "VOIDED") ?? null,
       voidedMatches: withSubmitterDuo.filter((m) => m.status === "VOIDED"),
+      checkIn,
     };
   });
+}
+
+/** Haalt de check-inkolommen uit een challenge-rij (code en coördinaten zijn geheim). */
+function omitCheckInSecrets<
+  T extends {
+    checkInCode: string | null;
+    checkInCodeExpiresAt: Date | null;
+    checkInCodeDuoId: string | null;
+    checkInLat: number | null;
+    checkInLng: number | null;
+    checkedInAt: Date | null;
+    checkInNearby: boolean | null;
+  },
+>(row: T) {
+  const copy: Partial<T> = { ...row };
+  delete copy.checkInCode;
+  delete copy.checkInCodeExpiresAt;
+  delete copy.checkInCodeDuoId;
+  delete copy.checkInLat;
+  delete copy.checkInLng;
+  delete copy.checkedInAt;
+  delete copy.checkInNearby;
+  return copy as Omit<
+    T,
+    "checkInCode" | "checkInCodeExpiresAt" | "checkInCodeDuoId" | "checkInLat" | "checkInLng" | "checkedInAt" | "checkInNearby"
+  >;
 }

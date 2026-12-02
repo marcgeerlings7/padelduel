@@ -511,3 +511,48 @@ duo's tellen mee in de volgorde, dus het label verschuift nooit naar een later d
 **Tests:** unit (lancering, pauze, groepslinkcode, challenge-weigeringen, dashboard/listMyDuos) → 573 groen;
 e2e `13-launch-pause-referral` (teller + geblokkeerd uitdagen + admin opent regio, pauze + wachttijd,
 registreren via groepslink) → volledige suite 25/25 groen. Seed: regio Zwijndrecht, users 38–43, duo's 19–21.
+
+---
+
+## QR-check-in, signalen & badges (akkoord PO 2026-12-02)
+
+**Aanleiding:** de PO wilde een moderne vervanger voor de screenshots uit Clanbase-tijd (bewijs dat er echt
+gespeeld is) en badges die spelers aan hun account binden. Akkoord op QR-check-in + automatische signalen +
+badges, direct naar productie.
+
+**Schema (migratie `20261202140000_check_in_signals_badges`):** op `challenge`: `check_in_code` (uniek),
+`check_in_code_expires_at`, `check_in_code_duo_id` (FK), `check_in_lat`/`check_in_lng` (tijdelijk),
+`checked_in_at`, `check_in_nearby`. platform_config: `check_in_code_valid_minutes` = 15,
+`check_in_max_distance_m` = 500, `signal_window_days` = 60, `signal_pair_min_matches` = 4,
+`signal_rating_gain_points` = 150, `signal_unverified_min_matches` = 5.
+
+**QR-check-in:** een lid van een duo maakt bij een geaccepteerde challenge een code (6 tekens, QR naar
+`/check-in?code=…`); alleen een actief lid van het ANDERE duo kan hem inwisselen (rij-lock, één keer). Daarna
+worden code en coördinaten gewist; alleen `checked_in_at` en `check_in_nearby` (true/false/null) blijven. De
+code staat nooit in de API-response voor het andere duo (`listChallengesForDuo` stript de kolommen).
+Audit: `challenge_checked_in`. Niet verplicht: een uitslag zonder check-in blijft geldig.
+
+**Signalen (`/admin/signals`):** afgeleid uit bevestigde wedstrijden van de afgelopen `signal_window_days`:
+speler aan beide kanten (hoog), steeds dezelfde twee duo's (hoog bij om beurten winnen en meestal zonder
+check-in), snelle stijger (ratingwinst uit wedstrijden; hoog vanaf 2× de drempel), nooit ingecheckt. Alleen
+informatief; geen "afgehandeld"-status (er wordt niets opgeslagen).
+
+**Badges:** 17 badges in vijf categorieën (`src/lib/badges/definitions.ts`), per speler berekend uit de
+wedstrijden van de duo's waar hij op dat moment lid van was. Zeldzaamheid = aandeel spelers met de badge. De
+volledige berekening loopt over alle spelers en wordt 5 minuten gecachet (`unstable_cache`, tag `badges`).
+
+**Bewuste keuzes / restrisico's:**
+- Check-in bewijst gelijktijdigheid, niet dat er gespeeld is: twee duo's die samenspannen kunnen de code
+  doorsturen. De locatiecheck maakt dat lastiger, maar is optioneel en te spoofen. Daarom de signalen erbij.
+- Een speler die in beide duo's zit (multi-duo) kan zijn eigen check-in doen; dat levert het signaal
+  "speler aan beide kanten" op. Tegen jezelf spelen wordt (nog) niet geblokkeerd bij het uitdagen.
+- Replay na een ongeldig verklaarde uitslag houdt de check-in van de challenge.
+- Badges: de berekening laadt alle wedstrijden en ratinghistorie; prima voor de huidige schaal, bij veel
+  groei omzetten naar een opgeslagen/incrementele berekening. Geen e-mail bij een nieuwe badge, geen badges
+  van andere spelers zichtbaar (alleen je eigen, op profiel en dashboard). "Koning" is de huidige nummer 1
+  (regio met ≥ 5 actieve duo's), niet "ooit nummer 1".
+- Signalendrempels staan in platform_config maar zijn nog niet aan echte data getoetst.
+
+**Tests:** unit (check-in, signalen, badges) → 597 groen; e2e `14-check-in-signals-badges` (QR tonen +
+scannen via `/check-in`, eigen code weigeren, signaal bij beheerder, badges op dashboard/profiel) → volledige
+suite 28/28 groen.

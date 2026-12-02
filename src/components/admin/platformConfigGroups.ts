@@ -38,6 +38,12 @@ const KEYS: Record<string, KeyMeta> = {
   forfeit_dispute_window_days: { group: "challenges", label: "Termijn forfeit-dispute" },
   repeated_opponent_window_days: { group: "challenges", label: "Venster herhaalde tegenstander" },
   postponement_max_days: { group: "challenges", label: "Maximaal uitstel" },
+  check_in_code_valid_minutes: { group: "challenges", label: "Geldigheid check-incode" },
+  check_in_max_distance_m: { group: "challenges", label: "Check-in: max. afstand tussen telefoons" },
+  signal_window_days: { group: "security", label: "Signalen: periode" },
+  signal_pair_min_matches: { group: "security", label: "Signalen: wedstrijden tegen dezelfde tegenstander" },
+  signal_rating_gain_points: { group: "security", label: "Signalen: ratingwinst" },
+  signal_unverified_min_matches: { group: "security", label: "Signalen: wedstrijden zonder check-in" },
   postponement_max_per_challenge: { group: "challenges", label: "Uitstelverzoeken per challenge" },
   notification_auto_confirm_lead_hours: { group: "notifications", label: "Herinnering vóór automatisch bevestigen" },
   notification_match_deadline_lead_hours: { group: "notifications", label: "Herinnering vóór speeldeadline" },
@@ -69,6 +75,9 @@ export function unitFor(key: string, value: string): string | null {
   if (key === "placement_max_matches") return one ? "wedstrijd" : "wedstrijden";
   if (key === "placement_challenge_tiers_up") return one ? "tier" : "tiers";
   if (key === "founding_duo_count") return one ? "duo" : "duo's";
+  if (key.endsWith("_distance_m")) return "meter";
+  if (key === "signal_rating_gain_points") return "punten";
+  if (key.endsWith("_min_matches")) return one ? "wedstrijd" : "wedstrijden";
   if (key.includes("_multiplier")) return "×";
   return null;
 }

@@ -158,6 +158,8 @@ const TOC = [
   { id: "statistieken", label: "Statistieken" },
   { id: "geschillen", label: "Geschillen" },
   { id: "beschikbaarheid", label: "Beschikbaarheid" },
+  { id: "inchecken", label: "Inchecken" },
+  { id: "badges", label: "Badges" },
   { id: "profiel", label: "Profiel en e-mail" },
   { id: "beheer", label: "Beheer" },
 ];
@@ -751,6 +753,42 @@ export default async function InfoPage() {
               duo-naam, de regio en de tijdsblokken.
             </p>
           </>
+        }
+      />
+
+      <InfoSection
+        id="inchecken"
+        title="Inchecken op de baan"
+        lead={
+          <>
+            <p>
+              Staan jullie samen op de baan? Laat het ene duo bij de uitdaging de QR-code tonen en het andere duo die
+              scannen met de camera (of de code van 6 tekens intypen). De wedstrijd telt dan als{" "}
+              <strong>baanbevestigd</strong>. Een code is kort geldig en werkt alleen voor het andere duo.
+            </p>
+            <p>
+              Inchecken is niet verplicht, maar wel het sterkste bewijs dat er echt gespeeld is. Wil je, stuur dan je
+              locatie mee: we kijken alleen of beide telefoons dicht bij elkaar waren en bewaren de locatie zelf niet.
+              Beheerders krijgen automatisch een seintje bij opvallende patronen, zoals steeds dezelfde twee duo&apos;s
+              die om beurten winnen zonder ooit in te checken.
+            </p>
+          </>
+        }
+      />
+
+      <InfoSection
+        id="badges"
+        title="Badges"
+        lead={
+          <p>
+            Met wedstrijden, reeksen, check-ins en je groepslink verdien je badges, zoals Reuzendoder, Comeback en
+            Woord is woord. Badges horen bij jou als speler, dus je houdt ze ook als een duo stopt. Ze worden berekend
+            uit je historie en zijn niet los te kopen of te bewerken. Je ziet ze op je{" "}
+            <Link href="/profile#badges" className="font-semibold text-primary underline-offset-4 hover:underline">
+              profiel
+            </Link>
+            , met hoe zeldzaam elke badge is.
+          </p>
         }
       />
 
