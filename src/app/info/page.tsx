@@ -8,6 +8,8 @@ import { DEFAULT_INACTIVE_AFTER_DAYS, INACTIVE_AFTER_DAYS_KEY } from "@/lib/stat
 import { summarizeScore } from "@/lib/match/score";
 import { getConfigNumber, getConfigNumberOrDefault } from "@/server/repositories/platformConfigRepository";
 import { getPlacementConfig, getStartRatingConfig } from "@/server/services/startRatingService";
+import { getPauseConfig } from "@/server/services/duoPauseService";
+import { DEFAULT_FOUNDING_DUO_COUNT, FOUNDING_DUO_COUNT_KEY } from "@/server/services/ladderService";
 
 export const metadata: Metadata = {
   title: "Uitleg · Padel Ladder",
@@ -43,6 +45,9 @@ type InfoConfig = {
   verifiedMaxBonus: number;
   placementMatches: number;
   placementTiersUp: number;
+  pauseMaxDays: number;
+  pauseCooldownDays: number;
+  foundingDuoCount: number;
 };
 
 async function loadConfig(): Promise<InfoConfig | null> {
@@ -69,6 +74,8 @@ async function loadConfig(): Promise<InfoConfig | null> {
       reminderAutoConfirmHours,
       startRatingConfig,
       placementConfig,
+      pauseConfig,
+      foundingDuoCount,
     ] = await Promise.all([
       getConfigNumber("rating_tier_size"),
       getConfigNumber("max_active_duos_per_user"),
@@ -91,6 +98,8 @@ async function loadConfig(): Promise<InfoConfig | null> {
       getConfigNumber("notification_auto_confirm_lead_hours"),
       getStartRatingConfig(),
       getPlacementConfig(),
+      getPauseConfig(),
+      getConfigNumberOrDefault(FOUNDING_DUO_COUNT_KEY, DEFAULT_FOUNDING_DUO_COUNT),
     ]);
     return {
       tierSize,
@@ -117,6 +126,9 @@ async function loadConfig(): Promise<InfoConfig | null> {
       verifiedMaxBonus: startRatingConfig.verifiedMaxBonus,
       placementMatches: placementConfig.maxMatches,
       placementTiersUp: placementConfig.tiersUp,
+      pauseMaxDays: pauseConfig.maxDays,
+      pauseCooldownDays: pauseConfig.cooldownDays,
+      foundingDuoCount,
     };
   } catch (err) {
     console.error("Uitlegpagina: platform_config kon niet geladen worden", err);
@@ -133,17 +145,21 @@ function fmt(value: number, digits = 2): string {
 const days = (n: number | null) => (n === 1 ? "dag" : "dagen");
 
 const TOC = [
+  { id: "lancering", label: "Lancering" },
   { id: "ladder", label: "Ladder" },
   { id: "duos", label: "Duo's" },
   { id: "tiers", label: "Tiers" },
   { id: "uitdagen", label: "Uitdagen" },
   { id: "speelverplichting", label: "Speelverplichting" },
   { id: "uitstel", label: "Uitstel" },
+  { id: "pauze", label: "Pauze" },
   { id: "uitslag", label: "Uitslag" },
   { id: "rating", label: "ELO-rating" },
   { id: "statistieken", label: "Statistieken" },
   { id: "geschillen", label: "Geschillen" },
   { id: "beschikbaarheid", label: "Beschikbaarheid" },
+  { id: "inchecken", label: "Inchecken" },
+  { id: "badges", label: "Badges" },
   { id: "profiel", label: "Profiel en e-mail" },
   { id: "beheer", label: "Beheer" },
 ];
@@ -231,6 +247,40 @@ export default async function InfoPage() {
           ))}
         </ul>
       </nav>
+
+      <InfoSection
+        id="lancering"
+        title="Lancering per regio"
+        lead={
+          <>
+            <p>
+              Een nieuwe regio gaat pas open als er genoeg duo&apos;s zijn om tegen te spelen. Tot die tijd kun je je
+              al inschrijven en een duo vormen; op de ladder zie je hoeveel duo&apos;s er nog nodig zijn en wat de
+              uiterlijke openingsdatum is. Is de drempel eerder gehaald, dan gaat de regio direct open. Wordt hij niet
+              gehaald, dan gaat de regio <strong>uiterlijk op die datum</strong> toch open.
+            </p>
+            <p>
+              Uitdagen kan pas vanaf de opening. Zo begint iedereen tegelijk en heb je vanaf dag één tegenstanders
+              op je niveau.
+            </p>
+          </>
+        }
+      >
+        <Details summary="Founding Duo en je groepslink">
+          <BulletList>
+            <li>
+              De eerste <Num value={c("foundingDuoCount")} unit="duo's" /> die zich in een regio inschrijven, krijgen
+              op de ladder het label <strong>Founding Duo</strong>. Dat label is afgeleid van het moment van
+              inschrijven en blijft staan zolang het duo bestaat.
+            </li>
+            <li>
+              Op je dashboard staat een persoonlijke groepslink. Deel die in de app-groep van je padelclub of
+              vriendengroep: wie zich via jouw link aanmeldt, telt mee in jouw teller. Andere spelers zien je
+              e-mailadres nooit.
+            </li>
+          </BulletList>
+        </Details>
+      </InfoSection>
 
       <InfoSection
         id="ladder"
@@ -424,6 +474,26 @@ export default async function InfoPage() {
           </BulletList>
         </Details>
       </InfoSection>
+
+      <InfoSection
+        id="pauze"
+        title="Pauze"
+        lead={
+          <>
+            <p>
+              Op vakantie, een blessure of druk met de competitie? Zet je duo op pauze, voor maximaal{" "}
+              <Num value={c("pauseMaxDays")} unit={days(c("pauseMaxDays"))} />. Een gepauzeerd duo kan niet uitdagen
+              en niet uitgedaagd worden, dus je loopt ook geen forfeit op. Je rating en plek blijven gewoon staan.
+            </p>
+            <p>
+              Pauzeren kan alleen zonder lopende uitdaging: een afgesproken wedstrijd speel je eerst uit of je vraagt
+              uitstel aan. Na een pauze kun je pas na{" "}
+              <Num value={c("pauseCooldownDays")} unit={days(c("pauseCooldownDays"))} /> opnieuw pauzeren. Stop je
+              eerder, dan telt de wachttijd vanaf dat moment.
+            </p>
+          </>
+        }
+      />
 
       <InfoSection
         id="uitslag"
@@ -683,6 +753,42 @@ export default async function InfoPage() {
               duo-naam, de regio en de tijdsblokken.
             </p>
           </>
+        }
+      />
+
+      <InfoSection
+        id="inchecken"
+        title="Inchecken op de baan"
+        lead={
+          <>
+            <p>
+              Staan jullie samen op de baan? Laat het ene duo bij de uitdaging de QR-code tonen en het andere duo die
+              scannen met de camera (of de code van 6 tekens intypen). De wedstrijd telt dan als{" "}
+              <strong>baanbevestigd</strong>. Een code is kort geldig en werkt alleen voor het andere duo.
+            </p>
+            <p>
+              Inchecken is niet verplicht, maar wel het sterkste bewijs dat er echt gespeeld is. Wil je, stuur dan je
+              locatie mee: we kijken alleen of beide telefoons dicht bij elkaar waren en bewaren de locatie zelf niet.
+              Beheerders krijgen automatisch een seintje bij opvallende patronen, zoals steeds dezelfde twee duo&apos;s
+              die om beurten winnen zonder ooit in te checken.
+            </p>
+          </>
+        }
+      />
+
+      <InfoSection
+        id="badges"
+        title="Badges"
+        lead={
+          <p>
+            Met wedstrijden, reeksen, check-ins en je groepslink verdien je badges, zoals Reuzendoder, Comeback en
+            Woord is woord. Badges horen bij jou als speler, dus je houdt ze ook als een duo stopt. Ze worden berekend
+            uit je historie en zijn niet los te kopen of te bewerken. Je ziet ze op je{" "}
+            <Link href="/profile#badges" className="font-semibold text-primary underline-offset-4 hover:underline">
+              profiel
+            </Link>
+            , met hoe zeldzaam elke badge is.
+          </p>
         }
       />
 

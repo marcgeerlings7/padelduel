@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { type Challenge, type ChallengeGroup, opponentOf, roleOf, statusLabel } from "./challenges";
 import { DeadlineChip } from "./DeadlineChip";
+import { CheckInPanel } from "./CheckInPanel";
 import { DisputeForm } from "./DisputeForm";
 import { PostponementPanel } from "./PostponementPanel";
 import { resultTypeNote, type ResultTypeNote } from "./result-type";
@@ -192,6 +193,7 @@ function CardBody({
             speel opnieuw en dien een nieuwe score in.
           </Note>
         ) : null}
+        <CheckInPanel challenge={c} duoId={duoId} opponentName={opponentName} onChanged={actions.reload} />
         <ResultEntry
           challengeId={c.id}
           role={role}
@@ -206,10 +208,15 @@ function CardBody({
   const match = c.match;
   const typeNote = match ? resultTypeNote(match, role, opponentName) : null;
 
+  const verifiedNote = c.checkIn?.checkedInAt ? (
+    <Note icon={ShieldCheck}>Baanbevestigd: beide duo&apos;s checkten samen in op de baan.</Note>
+  ) : null;
+
   if (group === "result" && match) {
     return (
       <>
         <MatchScore sets={matchSets} ownName={ownName} opponentName={opponentName} typeNote={typeNote} />
+        {verifiedNote}
         {typeNote ? <ResultTypeLine note={typeNote} /> : null}
         {match.status === "AWAITING_CONFIRMATION" ? (
           <>
@@ -264,6 +271,7 @@ function CardBody({
         <MatchScore sets={matchSets} ownName={ownName} opponentName={opponentName} won={wonMatch} typeNote={typeNote} />
       ) : null}
       {match && typeNote ? <ResultTypeLine note={typeNote} /> : null}
+      {match ? verifiedNote : null}
       {match?.dispute && match.dispute.status !== "OPEN" ? (
         <Note icon={ShieldCheck}>Na een dispute heeft een admin deze uitslag gehandhaafd.</Note>
       ) : null}

@@ -1,0 +1,13 @@
+{
+  "id": "P017",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Ik speel al KNLTB-competitie met een officiële rating, dus ik heb al wedstrijden op niveau en een ranglijst. Daarnaast nog uitdagingen binnen 14 dagen inplannen, en zelf een baan regelen, past gewoon niet in mijn agenda.",
+  "objection": "Weer een rating naast mijn KNLTB-rating, met deadlines en puntenaftrek, terwijl een baan boeken nog steeds gedoe blijft. Dat voelt als extra verplichtingen, niet als iets wat mijn probleem oplost.",
+  "would_change_my_mind": "Als het juist in de periodes tussen voorjaars- en najaarscompetitie werkt en rekening houdt met mijn KNLTB-rating, zonder strafpunten als ik tijdens de competitie geen tijd heb.",
+  "price_too_cheap": 1,
+  "price_cheap": 2,
+  "price_expensive": 4,
+  "price_too_expensive": 7
+}

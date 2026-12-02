@@ -1,0 +1,13 @@
+{
+  "id": "P056",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "Dit is precies waar we al jaren over bekvechten: eindelijk zwart op wit wie er beter is. Het is gratis en we hebben dinsdag toch al een baan, dus als ik onze vaste tegenstanders zover krijg dat ze zich ook inschrijven, spelen we die eerste uitdaging gewoon op onze eigen avond.",
+  "objection": "Het werkt alleen als mijn vrienden ook meedoen en in dezelfde tier zitten; tegen vreemde duo's van andere clubs ga ik niet extra banen regelen naast dinsdag, en dat boekgedoe lost dit niet op.",
+  "would_change_my_mind": "Als onze vaste tegenstanders niet willen inschrijven of in een andere tier terechtkomen zodat we ze niet kunnen uitdagen, haak ik af.",
+  "price_too_cheap": 1,
+  "price_cheap": 2,
+  "price_expensive": 4,
+  "price_too_expensive": 7
+}

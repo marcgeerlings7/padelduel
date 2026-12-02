@@ -1,0 +1,13 @@
+{
+  "id": "P086",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Ik speel elke dinsdag met mijn partner op mijn eigen club en dat is precies wat ik leuk vind. Een ladder met deadlines en puntenaftrek maakt het een verplichting, en daar zit ik niet op te wachten.",
+  "objection": "Het voelt te serieus: binnen 5 dagen reageren, binnen 14 dagen spelen, anders straf. Ik speel voor de lol, niet voor een rating, en niemand uit mijn omgeving zit erop.",
+  "would_change_my_mind": "Als een paar vrienden of duo's van mijn club meedoen en ons uitdagen, dan doe ik mee voor de gezelligheid.",
+  "price_too_cheap": 0.5,
+  "price_cheap": 1.5,
+  "price_expensive": 3,
+  "price_too_expensive": 5
+}

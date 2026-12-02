@@ -14,6 +14,7 @@ import { ReliabilityMeter, StreakChip } from "@/components/ladder/DuoStatBits";
 import { formatRecord } from "@/components/ladder/ladder-model";
 import { cn } from "@/lib/utils";
 import { NeighbourLadder } from "./NeighbourLadder";
+import { DuoPauseControl } from "./DuoPauseControl";
 import type { DashboardDuoCard, RatingHistoryRow } from "./types";
 
 const shortDate = new Intl.DateTimeFormat("nl-NL", { day: "numeric", month: "short" });
@@ -28,7 +29,17 @@ export type HistoryState = RatingHistoryRow[] | null | "error";
  * de ladder staan bewust in een <aside> ernaast, zodat andere duonamen niet
  * in die section vallen.
  */
-export function DuoCard({ card, history }: { card: DashboardDuoCard; history: HistoryState }) {
+export function DuoCard({
+  card,
+  history,
+  pauseMaxDays,
+  onPauseChanged,
+}: {
+  card: DashboardDuoCard;
+  history: HistoryState;
+  pauseMaxDays: number;
+  onPauseChanged: (pausedUntil: string | null) => void;
+}) {
   const { duo } = card;
   const titleId = `duo-${duo.id}-title`;
   const series = Array.isArray(history) ? toRatingSeries(history) : [];
@@ -56,6 +67,16 @@ export function DuoCard({ card, history }: { card: DashboardDuoCard; history: Hi
                 <span className="inline-flex items-center gap-1 rounded-full border border-dashed border-input px-2 py-0.5 text-xs font-semibold text-muted-foreground">
                   <Moon aria-hidden className="size-3" />
                   Inactief
+                </span>
+              ) : null}
+              {duo.isFoundingDuo ? (
+                <span className="rounded-full bg-ball px-2 py-0.5 text-xs font-semibold text-ball-foreground">
+                  Founding Duo
+                </span>
+              ) : null}
+              {duo.isPaused ? (
+                <span className="rounded-full bg-warning-soft px-2 py-0.5 text-xs font-semibold text-warning">
+                  Pauze
                 </span>
               ) : null}
             </div>
@@ -126,6 +147,25 @@ export function DuoCard({ card, history }: { card: DashboardDuoCard; history: Hi
             actief te tellen.
           </p>
         ) : null}
+
+        {!duo.regionOpen ? (
+          <p className="rounded-lg border border-primary/25 bg-primary-soft/60 px-3 py-2.5 text-sm">
+            <span className="font-semibold">{duo.regionName} is nog niet open.</span> Jullie staan erop; uitdagen kan
+            zodra de regio opengaat.{" "}
+            <Link href="/ladder" className="font-semibold text-primary underline-offset-4 hover:underline">
+              Bekijk de teller
+            </Link>
+          </p>
+        ) : null}
+
+        <DuoPauseControl
+          duoId={duo.id}
+          duoName={duo.name}
+          isPaused={duo.isPaused}
+          pausedUntil={duo.pausedUntil}
+          maxDays={pauseMaxDays}
+          onChanged={onPauseChanged}
+        />
 
         {/* Snelkoppelingen (linkteksten zijn e2e-contract) */}
         <nav aria-label={`Snelkoppelingen ${duo.name}`} className="grid grid-cols-2 gap-2 sm:grid-cols-4">

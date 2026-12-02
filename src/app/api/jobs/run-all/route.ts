@@ -4,6 +4,7 @@ import { isAuthorizedJobRequest } from "@/lib/auth/jobAuth";
 import { expireOverdueChallenges } from "@/server/services/challengeService";
 import { autoConfirmOverdueMatches, expireUnplayedChallenges } from "@/server/services/matchService";
 import { sendDueReminders, type ReminderRunResult } from "@/server/services/notificationService";
+import { openDueRegions } from "@/server/services/regionLaunchService";
 
 /**
  * Combineert alle achtergrondjobs (US-E4/US-F3/US-F5 + e-mailherinneringen) in één
@@ -13,6 +14,10 @@ import { sendDueReminders, type ReminderRunResult } from "@/server/services/noti
  * handmatige/gerichte aanroepen.
  */
 async function run() {
+  // Regio-lancering (akkoord PO 2026-12-02): regio's waarvan de drempel of de
+  // uiterlijke openingsdatum is gehaald, gaan open.
+  const openedRegions = await openDueRegions();
+
   const [expiredChallenges, autoConfirmed, expiredUnplayed] = await Promise.all([
     expireOverdueChallenges(),
     autoConfirmOverdueMatches(),
@@ -32,6 +37,7 @@ async function run() {
   }
 
   return NextResponse.json({
+    openedRegions: openedRegions.length,
     expiredChallenges: expiredChallenges.filter(Boolean).length,
     autoConfirmedMatches: autoConfirmed.filter((r) => !r.alreadyProcessed).length,
     expiredUnplayedChallenges: expiredUnplayed.filter(Boolean).length,

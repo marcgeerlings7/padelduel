@@ -8,6 +8,7 @@ import {
 import { checkRateLimit, recordFailedAttempt, resetRateLimit } from "@/lib/auth/rateLimit";
 import { sendEmail, buildActivationEmail } from "@/lib/auth/email";
 import { getConfigNumber } from "@/server/repositories/platformConfigRepository";
+import { resolveReferrer } from "@/server/services/referralService";
 
 export class AuthError extends Error {
   constructor(
@@ -47,6 +48,8 @@ export async function register(
   email: string,
   password: string,
   displayName?: string,
+  /** Groepslink (akkoord PO 2026-12-02): een ongeldige of onbekende code wordt stil genegeerd. */
+  referralCode?: string,
 ): Promise<RegisterResult> {
   const existing = await prisma.user.findUnique({ where: { email } });
   if (existing) {
@@ -55,8 +58,15 @@ export async function register(
   }
 
   const passwordHash = await hashPassword(password);
+  const referredByUserId = await resolveReferrer(referralCode);
   const user = await prisma.user.create({
-    data: { email, passwordHash, isActive: false, displayName: displayName ?? null },
+    data: {
+      email,
+      passwordHash,
+      isActive: false,
+      displayName: displayName ?? null,
+      ...(referredByUserId ? { referredByUserId } : {}),
+    },
   });
 
   const token = await signActivationToken(user.id);

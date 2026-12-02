@@ -12,6 +12,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { DuoCard, type HistoryState } from "@/components/dashboard/DuoCard";
 import { InvitationsPanel } from "@/components/dashboard/InvitationsPanel";
 import { DisplayNameBanner } from "@/components/profile/DisplayNameBanner";
+import { ReferralCard } from "@/components/dashboard/ReferralCard";
+import { BadgeStrip } from "@/components/badges/BadgesCard";
 import type { DashboardData, InvitationsData, RatingHistoryRow } from "@/components/dashboard/types";
 import { apiFetch, ApiError } from "@/lib/client/api";
 import { getStoredToken } from "@/lib/client/session";
@@ -113,12 +115,42 @@ export default function DashboardPage() {
       {data && hasDuos ? (
         <div className="flex flex-col gap-4">
           {data.duos.map((card) => (
-            <DuoCard key={card.duo.id} card={card} history={histories[card.duo.id] ?? null} />
+            <DuoCard
+              key={card.duo.id}
+              card={card}
+              history={histories[card.duo.id] ?? null}
+              pauseMaxDays={data.pauseMaxDays}
+              onPauseChanged={(pausedUntil) =>
+                setData((prev) =>
+                  prev
+                    ? {
+                        ...prev,
+                        duos: prev.duos.map((c) =>
+                          c.duo.id === card.duo.id
+                            ? {
+                                ...c,
+                                duo: {
+                                  ...c.duo,
+                                  pausedUntil,
+                                  isPaused: pausedUntil !== null && new Date(pausedUntil).getTime() > Date.now(),
+                                },
+                              }
+                            : c,
+                        ),
+                      }
+                    : prev,
+                )
+              }
+            />
           ))}
         </div>
       ) : null}
 
+      {data && hasDuos ? <BadgeStrip /> : null}
+
       {data || error ? <InvitationsPanel data={invitations} /> : null}
+
+      {data ? <ReferralCard /> : null}
     </Page>
   );
 }

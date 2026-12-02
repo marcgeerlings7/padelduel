@@ -1,0 +1,259 @@
+{
+ "business": "PadelDuel, een regionale, cluboverstijgende ranked ladder voor padelduo's (padelduel.vercel.app)",
+ "seed": 2026,
+ "dealt": 100,
+ "answered": 100,
+ "skipped": [],
+ "buys": 9,
+ "passes": 91,
+ "buy_rate": 0.09,
+ "by_segment": [
+  [
+   "Starter op de arbeidsmarkt / student-af",
+   30,
+   0.1
+  ],
+  [
+   "Werkende met modaal tot ruim modaal inkomen",
+   45,
+   0.08888888888888889
+  ],
+  [
+   "Hoogopgeleide professional / ondernemer",
+   25,
+   0.08
+  ]
+ ],
+ "by_behaviour": [
+  [
+   "Vast duo, wil bewijzen wie beter is",
+   22,
+   0.4090909090909091
+  ],
+  [
+   "Sociale speler die soms fanatiek wordt",
+   14,
+   0.0
+  ],
+  [
+   "Speelt met meerdere partners",
+   18,
+   0.0
+  ],
+  [
+   "Fanatieke Playtomic-gebruiker",
+   18,
+   0.0
+  ],
+  [
+   "Sceptisch over nog een app",
+   14,
+   0.0
+  ],
+  [
+   "KNLTB-competitiespeler",
+   14,
+   0.0
+  ]
+ ],
+ "by_income": [
+  [
+   "$71,000 and up",
+   34,
+   0.11764705882352941
+  ],
+  [
+   "under $47,000",
+   33,
+   0.09090909090909091
+  ],
+  [
+   "$47,000 to $71,000",
+   33,
+   0.06060606060606061
+  ]
+ ],
+ "why_not": [
+  [
+   "habit",
+   35,
+   [
+    "Mijn potjes regel ik al via drie WhatsApp-groepen en ik boek via Playtomic; ik speel vooral voor de gezelligheid. Een ladder met deadlines en puntenaftrek voelt als extra gedoe en verplichting, en mijn partners zitten er niet op te wachten.",
+    "Ik wil weten of wij beter zijn dan ónze vrienden op dinsdag, niet tegen vreemde duo's van andere clubs spelen. Als zij niet meedoen of in een andere tier zitten, levert dit me niks op, en een extra baan boeken voor uitdagingen kost me tijd en geld."
+   ],
+   [
+    "P001",
+    "P002"
+   ]
+  ],
+  [
+   "need",
+   21,
+   [
+    "Ik speel al voorjaars- en najaarscompetitie en heb een KNLTB-rating; daarnaast nog zelf banen boeken voor uitdagingen met deadlines en puntenaftrek voelt als extra gedoe, niet als iets wat ik mis.",
+    "Ik wil weten of wij beter zijn dan ons vaste vriendenduo, niet tegen onbekende duo's van andere clubs spelen. Naast de KNLTB-competitie heb ik geen ruimte voor een extra verplichting waarbij ik punten verlies als het binnen twee weken niet lukt."
+   ],
+   [
+    "P006",
+    "P008"
+   ]
+  ],
+  [
+   "timing",
+   17,
+   [
+    "Met twee kleine kinderen heb ik hooguit één avond per week, en die gaat al op aan de KNLTB-competitie met mijn team. Er komt nog een ladder bij met deadlines van 14 dagen en strafpunten, terwijl ik de baan alsnog zelf moet regelen. Dat past gewoon niet.",
+    "Met twee kleine kinderen heb ik hooguit één avond per week, en die gaat naar mijn vaste potje. Een uitdaging binnen 14 dagen moeten spelen, met strafpunten als het niet lukt, is voor mij gewoon extra druk. En niemand in mijn groep gebruikt dit nog."
+   ],
+   [
+    "P015",
+    "P019"
+   ]
+  ],
+  [
+   "trust",
+   10,
+   [
+    "Ik speel al KNLTB-competitie met echte scheidsrechterloze maar wel officiële uitslagen; een ladder waar onbekende duo's van andere clubs zelf hun score invoeren voelt als vragen om gedoe. Gratis is mooi, maar ik ga mijn rating niet laten bepalen door wat een tegenstander intikt.",
+    "Tegen vreemde duo's van andere clubs spelen waarbij zij zelf de uitslag invoeren? Daar heb ik geen vertrouwen in, en ik ga echt niet weer iets nieuws proberen als mijn vrienden er niet op zitten."
+   ],
+   [
+    "P007",
+    "P030"
+   ]
+  ],
+  [
+   "convenience",
+   6,
+   [
+    "In het voor- en najaar zit ik al vast aan KNLTB-competitie en met drie of vier wisselende partners ga ik niet ook nog per combinatie een ladder bijhouden. Dat er een puntenaftrek op staat als we het niet binnen twee weken rond krijgen, maakt het voor mij eerder een verplichting dan iets leuks.",
+    "Ik reis veel voor mijn werk en speel steeds op andere clubs, dus een regioladder in Zwolle met een deadline van 14 dagen voelt als een verplichting die ik niet kan nakomen. En de vrienden tegen wie ik eigenlijk wil winnen zitten er niet op; dat houden we nu ook gewoon zelf bij."
+   ],
+   [
+    "P003",
+    "P023"
+   ]
+  ],
+  [
+   "values",
+   2,
+   [
+    "Ik speel in het weekend met mijn vaste maten voor de lol en het biertje erna. Gaan zoeken naar onbekende duo's van een andere club, met deadlines en puntenaftrek, voelt als verplichting in plaats van ontspanning.",
+    "Ik speel voor de lol met drie, vier wisselende vrienden en een biertje erna; deadlines, puntenaftrek en uitdagingen tegen vreemde duo's maken er een verplichting van. En met al die wisselende combinaties heeft elk duo maar een paar potjes, dus die ratings zeggen weinig."
+   ],
+   [
+    "P018",
+    "P098"
+   ]
+  ]
+ ],
+ "why_yes": [
+  [
+   "need",
+   9,
+   [
+    "Dit is precies waar we al jaren over bekvechten: wie is nou echt het betere duo. Het is gratis en zonder app, dus ik gooi de link in de WhatsApp-groep en daag onze vaste tegenstanders uit, de baan boeken we toch al via Playtomic.",
+    "Het is gratis en dit is precies waar we in de groepsapp al jaren over discussiëren: wie is nou echt beter. Als ik onze vaste tegenstanders zover krijg dat ze zich ook inschrijven, dagen we ze meteen uit."
+   ],
+   [
+    "P011",
+    "P020"
+   ]
+  ]
+ ],
+ "flip": [
+  "Als een paar mensen uit mijn eigen WhatsApp-groepen al meedoen en mijn vaste partner het zelf voorstelt, zodat het gewoon onze bestaande potjes zijn maar dan met een stand erbij.",
+  "Als ik ons vaste vriendenduo kan uitdagen, ongeacht tier, zonder deadlinestraf, zodat onze dinsdagpotjes gewoon meetellen voor een rating.",
+  "Als ik de ladder kon pauzeren tijdens de KNLTB-competitie of drukke weken, zonder aftrek, en mijn rating niet per partnercombinatie versnipperd raakte.",
+  "Als een paar duo's van mijn eigen club al op de ladder staan, zodat we gewoon op onze vaste dinsdagbaan een uitdaging kunnen spelen en die uitslag telt.",
+  "Als mijn eigen WhatsApp-groep of club er massaal op gaat zitten en ik het kan koppelen aan mijn Playtomic-boekingen, zodat een open match daar meteen als ladderpartij telt.",
+  "Als mijn vaste partner en een paar duo's uit mijn club al op de ladder staan en ons uitdagen, vooral in de maanden tussen de competities in.",
+  "Als een uitslag pas telt nadat beide duo's hem bevestigd hebben, en ik zie dat er in Zwolle al genoeg serieuze duo's op mijn niveau meedoen om tussen de competitieseizoenen door echt te kunnen spelen.",
+  "Als ons vriendenduo zich ook inschrijft en we hen direct kunnen uitdagen, zonder strafpunten tijdens de KNLTB-competitieweken.",
+  "Als een paar duo's van mijn eigen club of vrienden erop zitten en ons uitdagen, zodat we onze dinsdagpot gewoon als uitdaging kunnen spelen.",
+  "Als ik zelf kan aangeven dat ik even pauzeer zonder aftrek, en als een paar duo's uit mijn eigen WhatsApp-groep al meedoen zodat het onderling iets oplevert.",
+  "Als ik ons vaste duo-potje tegen dezelfde vrienden gewoon kan invoeren en dat telt, zonder verplichting om vreemde duo's te spelen, en ons vriendenclubje er samen in staat.",
+  "Als mijn vaste groep of club er al massaal op zit, zodat ik er nieuwe tegenstanders van mijn niveau door vind zonder gedoe.",
+  "Als mijn eigen club of mijn WhatsApp-groep massaal meedoet, zodat ik gewoon mijn bestaande potjes kan laten meetellen voor de ladder zonder extra banen te boeken.",
+  "Als wedstrijden die ik toch al speel (competitie of vaste avond) automatisch meetellen voor de ladder, zonder extra verplichting en zonder strafpunten als ik een periode geen tijd heb.",
+  "Een pauzeknop voor ons duo (vakantie of blessure) zonder strafpunten, en dat ik uitdagingen op onze vaste dinsdag bij onze eigen club kan spelen.",
+  "Als het juist in de periodes tussen voorjaars- en najaarscompetitie werkt en rekening houdt met mijn KNLTB-rating, zonder strafpunten als ik tijdens de competitie geen tijd heb.",
+  "Als mijn vaste vriendengroep het onderling gaat gebruiken, zodat het een grapje erbij wordt met onze eigen potjes in plaats van uitdagingen van vreemden.",
+  "Als mijn vaste partner en een paar vrienden van de club er al op zitten en zichtbaar actief spelen, zodat het onze wekelijkse avond vervangt in plaats van erbij komt.",
+  "Als een paar mensen uit mijn WhatsApp-groepen het al gebruiken en mij en mijn partner gewoon uitdagen, dan doe ik voor de lol mee.",
+  "Als mijn vaste partner en een paar duo's uit mijn WhatsApp-groepen meedoen, en ik een uitdaging zonder straf kan pauzeren of weigeren als het een periode druk is.",
+  "Als mijn vaste tegenstanders zich ook inschrijven en we een eigen onderlinge ranking kunnen bijhouden zonder strafpunten als ik op reis ben, of als het landelijk werkt in plaats van alleen in Zwolle.",
+  "Als mijn eigen club of een paar duo's die ik ken meedoen en we de uitdaging gewoon op onze vaste dinsdagbaan kunnen spelen, of als het koppelt met mijn Playtomic-level en boekingen.",
+  "Als duo's uit mijn eigen club of Playtomic-kring al meedoen en de ladder rekening houdt met de competitieperiodes, zodat het echt extra uitdaging geeft zonder dat het knelt.",
+  "Als het in mijn regio live is en ik mijn eigen vriendengroep er makkelijk bij kan halen zodat we elkaar altijd kunnen uitdagen, ongeacht tier.",
+  "Als het rechtstreeks met Playtomic koppelt (level, boeking en uitslagen automatisch) en landelijk werkt, zodat ik overal waar ik ben kan uitdagen zonder vaste deadline-stress.",
+  "Als het aan Playtomic gekoppeld zou zijn (uitslagen en level automatisch overnemen) en ik zelf een uitdaging kon pauzeren zonder dat de tegenstander akkoord moet geven.",
+  "Als mijn vaste vriendengroep en een paar duo's die ik ken in Zwolle er al op zitten en allebei de teams de uitslag moeten bevestigen.",
+  "Als beide duo's de uitslag direct na de wedstrijd moeten bevestigen en spelers die vaak betwist worden zichtbaar gemarkeerd worden, dan schrijf ik me met een van mijn vaste partners in.",
+  "Zien dat er in mijn regio al tientallen actieve duo's op mijn niveau meedoen, of een koppeling met mijn Playtomic-level zodat ik niet bij nul begin.",
+  "Als een paar mensen uit mijn eigen WhatsApp-groepen al meedoen en mij uitdagen, zodat het gewoon in onze bestaande potjes past.",
+  "Als ons vaste vriendenduo zich ook inschrijft en we onze onderlinge potjes erin kunnen zetten, zodat er eindelijk zwart op wit staat wie beter is.",
+  "Als het aansluit op mijn KNLTB-rating en de baan direct mee geregeld wordt, zodat het in de rustige periode buiten de competitie geen gedoe kost.",
+  "Als een paar duo's uit mijn eigen WhatsApp-groep of club er al actief op staan en mij uitdagen, zodat het gewoon onderdeel wordt van de potjes die ik toch al speel.",
+  "Als ik zelf mijn duo een paar weken op pauze kan zetten zonder aftrek, en de speeltermijn ruimer is voor wie maar één avond per week kan.",
+  "Als ik ons vaste duel tegen onze vrienden gewoon als uitslag kan invoeren en zij ook meedoen, zodat we zwart op wit zien wie beter is zonder extra avonden of strafpunten.",
+  "Dat het buiten het competitieseizoen gaat tellen, met genoeg duo's van mijn niveau in de buurt en zonder strafpunten als ik een paar weken niet kan.",
+  "Als een paar vrienden uit mijn WhatsApp-groepen het al gebruiken en me vragen mee te doen.",
+  "Als mijn hele WhatsApp-groep het samen gaat gebruiken en er een persoonlijke rating naast de duo-ratings komt, zodat ik er met wisselende partners ook iets aan heb.",
+  "Als een paar duo's van onze eigen club of vriendengroep al meedoen en ons uitdagen, zodat het meer een gezellig onderling potje wordt dan een competitie met verplichtingen.",
+  "Als een paar duo's uit mijn eigen vriendengroep of club al meedoen in Zwolle, zodat er echt iets te winnen valt tegen mensen die ik ken.",
+  "Als een uitslag pas telt wanneer beide duo's hem bevestigd hebben, en mijn vaste vriendenduo ook meedoet zodat we eindelijk tegen elkaar op dezelfde ladder staan.",
+  "Als ik zie dat er al tientallen actieve duo's in mijn tier in de regio zitten, of als een paar vrienden van de club al meedoen en ons uitdagen.",
+  "Als onze vaste tegenstanders meedoen en we onze wekelijkse partij gewoon als uitdaging kunnen invoeren, zonder dat ik extra avonden kwijt ben of strafpunten riskeer omdat ik vreemden niet op tijd kan inplannen.",
+  "Als ik met alleen ons eigen groepje een privé-ladder kon draaien waarin onze wekelijkse partij automatisch telt, zonder verplichte uitdagingen van anderen.",
+  "Als we gewoon op onze vaste dinsdagavond op onze eigen club tegen een ander duo kunnen spelen, zonder zelf een baan te hoeven regelen.",
+  "Als ik zie dat er in mijn regio al tientallen actieve duo's van mijn niveau meedoen en een uitdaging gewoon mijn vaste wekelijkse avond kan vervangen, zonder strafpunten als het een week niet lukt.",
+  "Als een paar mensen uit mijn eigen WhatsApp-groepen al meedoen en mij uitdagen, zodat het gewoon onze bestaande potjes zijn met een stand erbij.",
+  "Als mijn vaste partner of een paar vrienden van de club al op de ladder staan en ons uitdagen, juist in de maanden tussen de competitierondes.",
+  "Als mijn vaste groep of club er collectief op zit, zodat we gewoon onze bestaande potjes als uitslag kunnen invoeren zonder dat ik zelf vreemden hoef uit te dagen.",
+  "Als mijn vaste partner het regelt en we gewoon onze bestaande wedjes erin kunnen zetten zonder verplichte uitdagingen of deadlines.",
+  "Als ik gewoon de uitslagen van onze vaste weekendpotjes kan invoeren en zo zie waar we staan, zonder verplichting om vreemden uit te dagen of strafpunten.",
+  "Als ik een besloten ladder kan starten met alleen onze vaste vriendengroep, ongeacht regio, zonder strafpunten als ik weg ben.",
+  "Dat ik mezelf tijdelijk op pauze kan zetten (bijv. als ik op reis ben) zonder aftrek en zonder dat mijn partner erop afhankelijk is van de ander zijn akkoord.",
+  "Als ik alleen met ons eigen groepje vrienden een onderlinge ladder kon bijhouden, zonder verplichte uitdagingen van vreemden en zonder strafpunten als we een week overslaan.",
+  "Als beide duo's de uitslag direct na de wedstrijd moeten bevestigen, en ik een paar mensen uit mijn eigen groep op de ladder zie staan.",
+  "Als beide duo's de uitslag moeten bevestigen en de rating aansluit op of te vergelijken is met mijn KNLTB-rating, zodat het echt iets zegt.",
+  "Als het aansluit op mijn KNLTB-rating en ik het in de competitieluwe maanden (zomer/winter) kan gebruiken, zonder strafpunten als ik tijdens de competitie even niet speel.",
+  "Als een paar duo's van mijn eigen club al meedoen en ze me vragen, zeker tussen de competitieseizoenen in.",
+  "Als mijn vaste partner of een paar mensen van mijn club al meedoen en ik zie dat er tientallen actieve duo's in mijn tier zitten, zou ik het tussen twee competitieseizoenen in wel proberen.",
+  "Als een paar duo's uit mijn WhatsApp-groepen al op de ladder staan en me uitdagen, of als het koppelt met mijn Playtomic-level en -uitslagen zodat ik niets dubbel hoef in te voeren.",
+  "Als beide duo's de uitslag moeten bevestigen voordat hij telt en een paar mensen uit mijn eigen WhatsApp-groepen al meedoen, zodat ik vooral tegen bekenden speel.",
+  "Als een paar vaste speelpartners en duo's van mijn club er al op zitten en me uitdagen, dan doe ik mee.",
+  "Als ik de ladder alleen buiten het competitieseizoen kan gebruiken of mijn duo kan pauzeren zonder puntenaftrek, zodat het een vrijblijvende aanvulling is in de maanden zonder KNLTB-competitie.",
+  "Als het koppelt met Playtomic, zodat de uitslagen en het boeken daar vanzelf doorlopen en ik er niks extra voor hoef te doen.",
+  "Als allebei de duo's de uitslag moeten bevestigen voordat die meetelt, en een paar mensen uit mijn eigen groep al meedoen, zodat ik weet tegen wie ik speel.",
+  "Als er in Zwolle al genoeg duo's van ons niveau op staan en mijn partner zelf voorstelt om het buiten het competitieseizoen te proberen, met de deadlines tijdelijk uit te zetten tijdens de competitie.",
+  "Als een paar vrienden of teamgenoten uit mijn competitieploeg er al op staan en me uitdagen, zodat het tussen de competitierondes door echt wedstrijden oplevert.",
+  "Als een paar vaste speelmaatjes van mijn club er al op zitten en ons uitnodigen, en de termijn soepeler is als je samen geen baan vindt.",
+  "Als het landelijk werkt en gekoppeld is aan Playtomic, zodat een open match met mijn vaste partner gewoon telt zonder dat ik apart moet uitdagen en plannen.",
+  "Als een paar vaste duo's uit mijn vriendengroep of club al op de ladder staan en ons uitdagen.",
+  "Als het koppelt aan Playtomic of mijn Playtomic-level meeneemt, en de deadline-penalty soepeler is (bijvoorbeeld pas na een gemiste tweede uitdaging), zodat het naast mijn open matches past.",
+  "Als mijn vaste partner en een paar duo's uit onze eigen groep al meedoen, zodat ik tegen bekenden speel en de uitslag samen op de baan bevestigd wordt.",
+  "Als een paar vriendenduo's of mensen van mijn eigen club er al op zitten, zodat ik gewoon onze vaste dinsdagpot kan laten meetellen zonder extra afspraken te regelen.",
+  "Als het buiten het competitieseizoen valt of mijn KNLTB-rating meetelt en mijn vaste partner en clubgenoten er al massaal op zitten, zodat het vanzelf wedstrijden oplevert zonder extra regelwerk.",
+  "Als duo's van mijn eigen club of uit mijn competitieteam er al actief op zitten, zodat ik weet dat er echt tegenstanders van mijn niveau te vinden zijn en mijn partner ook overstag gaat.",
+  "Als ik zie dat er in mijn regio al tientallen actieve duo's op mijn niveau meedoen en ik buiten het competitieseizoen gewoon kan pauzeren zonder strafpunten.",
+  "Als mijn vaste vriendengroep erop zit en het echt laagdrempelig is, zonder strafpunten als we een keer geen tijd hebben.",
+  "Als ik zie dat er in mijn regio al tientallen actieve duo's op mijn niveau meedoen en ik een uitdaging gewoon op onze vaste dinsdagavond op onze eigen club kan spelen.",
+  "Als een paar vrienden of duo's van mijn club meedoen en ons uitdagen, dan doe ik mee voor de gezelligheid.",
+  "Als een van mijn vaste partners zelf voorstelt om mee te doen en er in mijn buurt al genoeg duo's van ons niveau op de ladder staan, zodat we in de competitiepauze echt wedstrijden krijgen.",
+  "Als mijn vaste partner en een paar vrienden uit onze groep al meedoen, zodat ik ze gewoon kan uitdagen op onze vaste avond.",
+  "Als het aan Playtomic gekoppeld is, dus dat mijn open matches en mijn level meetellen, en als het in meerdere regio's werkt in plaats van alleen Zwolle.",
+  "Als beide duo's de uitslag moeten bevestigen voordat die telt, en als de rating gekoppeld is aan of rekening houdt met mijn KNLTB-rating, zodat het niet voelt als een losse, wilde ladder naast de echte competitie.",
+  "Als het buiten het competitieseizoen draait en de baan- en tijdsplanning echt voor me regelt, of koppelt aan mijn KNLTB-rating zodat ik niet weer vanaf nul begin.",
+  "Een pauzestand zonder penalty voor drukke weken, of dat de ladder mijn KNLTB-competitiewedstrijden meetelt zodat het geen extra avonden kost.",
+  "Als het landelijk werkt of mijn KNLTB-rating meeneemt, zodat ik overal waar ik ben zonder gedoe een duo van mijn niveau kan vinden, en ik niet gestraft word als ik een paar weken weg ben.",
+  "Als je jezelf tijdelijk op pauze kunt zetten (bijvoorbeeld tijdens de competitiemaanden) zonder aftrek, en mijn vaste partner het zelf voorstelt.",
+  "Als mijn vaste vrienden-duo's zich ook inschrijven, zodat het echt zwart op wit zet wie van ons beter is, en ik deadlines kan pauzeren als ik op reis ben.",
+  "Als ik het puur binnen mijn eigen WhatsApp-groep kon gebruiken, zonder deadlines en strafpunten, gewoon om bij te houden wie er wint.",
+  "Als een paar duo's van mijn eigen club of uit mijn WhatsApp-groepen al op de ladder staan, zodat ik weet tegen wie ik speel en mijn partner zin krijgt om mee te doen.",
+  "Een casual modus zonder deadlines en strafpunten, waarbij ik gewoon een potje dat ik toch al speel achteraf kan invoeren."
+ ],
+ "purchases_first_month_per_buyer": 1.2222222222222223,
+ "price_answers": 100
+}

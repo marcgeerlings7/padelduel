@@ -7,6 +7,7 @@ import { CardSkeleton } from "@/components/app/LoadingSkeletons";
 import { Page } from "@/components/app/Page";
 import { PageHeader } from "@/components/app/PageHeader";
 import { NotificationPreferencesCard } from "@/components/profile/NotificationPreferencesCard";
+import { BadgesCard } from "@/components/badges/BadgesCard";
 import { ProfileForm } from "@/components/profile/ProfileForm";
 import type { MyProfileResponse } from "@/components/profile/types";
 import { Button } from "@/components/ui/button";
@@ -43,7 +44,7 @@ export default function ProfilePage() {
 
   return (
     <Page>
-      <PageHeader title="Profiel" description="Hoe andere spelers je zien, en welke e-mails je van ons krijgt." />
+      <PageHeader title="Profiel" description="Hoe andere spelers je zien, je badges, en welke e-mails je van ons krijgt." />
 
       {error ? (
         <div role="alert" className="flex flex-col items-start gap-3 rounded-lg border border-loss/30 bg-loss-soft px-4 py-3 text-sm text-loss">
@@ -64,6 +65,7 @@ export default function ProfilePage() {
       {profile ? (
         <>
           <IdentityCard profile={profile} />
+          <BadgesCard />
           <ProfileForm key={profile.id} profile={profile} onSaved={setProfile} />
           <NotificationPreferencesCard />
         </>

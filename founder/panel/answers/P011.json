@@ -1,0 +1,13 @@
+{
+  "id": "P011",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "Dit is precies waar we al jaren over bekvechten: wie is nou echt het betere duo. Het is gratis en zonder app, dus ik gooi de link in de WhatsApp-groep en daag onze vaste tegenstanders uit, de baan boeken we toch al via Playtomic.",
+  "objection": "Het werkt alleen als onze vrienden zich ook inschrijven en in dezelfde tier komen. Als die niet meedoen, speel ik tegen vreemden van andere clubs en dan is het weer gewoon een extra app-achtig ding naast Playtomic dat na twee weken doodbloedt.",
+  "would_change_my_mind": "Als ons rivaliserende duo weigert zich in te schrijven of in een andere tier belandt, haak ik af.",
+  "price_too_cheap": 1,
+  "price_cheap": 2,
+  "price_expensive": 5,
+  "price_too_expensive": 8
+}

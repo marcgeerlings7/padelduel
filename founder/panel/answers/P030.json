@@ -1,0 +1,13 @@
+{
+  "id": "P030",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Tegen vreemde duo's van andere clubs spelen waarbij zij zelf de uitslag invoeren? Daar heb ik geen vertrouwen in, en ik ga echt niet weer iets nieuws proberen als mijn vrienden er niet op zitten.",
+  "objection": "Ik vertrouw de uitslagen van tegenstanders niet; als het op een beheerder aankomt die ik niet ken om een ruzie te beslechten, is de lol er snel af.",
+  "would_change_my_mind": "Als mijn vaste vriendengroep en een paar duo's die ik ken in Zwolle er al op zitten en allebei de teams de uitslag moeten bevestigen.",
+  "price_too_cheap": 1,
+  "price_cheap": 2,
+  "price_expensive": 4,
+  "price_too_expensive": 6
+}

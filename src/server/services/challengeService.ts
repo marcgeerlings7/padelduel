@@ -4,6 +4,8 @@ import { getConfigNumber } from "@/server/repositories/platformConfigRepository"
 import { canChallengeTier, isInPlacement } from "@/lib/challenge/placement";
 import { getPlacementConfig } from "@/server/services/startRatingService";
 import { notifyChallengeReceived, notifySafely } from "@/server/services/notificationService";
+import { isRegionLaunched } from "@/server/services/regionLaunchService";
+import { isDuoPaused } from "@/lib/duo/pause";
 
 export class ChallengeError extends Error {
   constructor(
@@ -91,6 +93,30 @@ export async function proposeChallenge(
       "different_region",
       400,
     );
+  }
+
+  // Regio-lancering (akkoord PO 2026-12-02): in pre-launch kan nog niemand
+  // uitdagen; de ladder gaat open bij de drempel of de uiterlijke datum.
+  if (!(await isRegionLaunched(challenger.regionId))) {
+    throw new ChallengeError(
+      "Deze regio is nog niet open. Uitdagen kan zodra de ladder opengaat.",
+      "region_not_launched",
+      400,
+    );
+  }
+
+  // Pauzestand (akkoord PO 2026-12-02): een gepauzeerd duo daagt niet uit en
+  // wordt niet uitgedaagd.
+  const now = new Date();
+  if (isDuoPaused(challenger.pausedUntil, now)) {
+    throw new ChallengeError(
+      "Jullie duo is gepauzeerd. Stop de pauze om uit te dagen.",
+      "challenger_paused",
+      400,
+    );
+  }
+  if (isDuoPaused(challenged.pausedUntil, now)) {
+    throw new ChallengeError("Dit duo is gepauzeerd en kan nu niet uitgedaagd worden.", "challenged_paused", 400);
   }
 
   const [tierSize, placementConfig] = await Promise.all([
@@ -316,7 +342,19 @@ export async function listChallengesForDuo(duoId: string) {
         });
   const isActiveMember = new Set(activeChallengerMemberships.map((m) => `${m.duoId}:${m.userId}`));
 
-  return challenges.map(({ matches, ...challenge }) => {
+  const now = Date.now();
+  return challenges.map(({ matches, ...withCheckIn }) => {
+    // QR-check-in: de code is alleen zichtbaar voor het duo dat hem maakte
+    // (anders kan de tegenpartij op afstand "inchecken"); coördinaten nooit.
+    const challenge = omitCheckInSecrets(withCheckIn);
+    const ownActiveCode =
+      withCheckIn.checkInCode &&
+      withCheckIn.checkInCodeDuoId === duoId &&
+      withCheckIn.checkInCodeExpiresAt &&
+      withCheckIn.checkInCodeExpiresAt.getTime() > now
+        ? { code: withCheckIn.checkInCode, expiresAt: withCheckIn.checkInCodeExpiresAt }
+        : null;
+    const checkIn = { checkedInAt: withCheckIn.checkedInAt, nearby: withCheckIn.checkInNearby, ownActiveCode };
     const withSubmitterDuo = matches.map((match) => ({
       ...match,
       submittedByDuoId: isActiveMember.has(`${challenge.challengerDuoId}:${match.submittedBy}`)
@@ -327,6 +365,33 @@ export async function listChallengesForDuo(duoId: string) {
       ...challenge,
       match: withSubmitterDuo.find((m) => m.status !== "VOIDED") ?? null,
       voidedMatches: withSubmitterDuo.filter((m) => m.status === "VOIDED"),
+      checkIn,
     };
   });
+}
+
+/** Haalt de check-inkolommen uit een challenge-rij (code en coördinaten zijn geheim). */
+function omitCheckInSecrets<
+  T extends {
+    checkInCode: string | null;
+    checkInCodeExpiresAt: Date | null;
+    checkInCodeDuoId: string | null;
+    checkInLat: number | null;
+    checkInLng: number | null;
+    checkedInAt: Date | null;
+    checkInNearby: boolean | null;
+  },
+>(row: T) {
+  const copy: Partial<T> = { ...row };
+  delete copy.checkInCode;
+  delete copy.checkInCodeExpiresAt;
+  delete copy.checkInCodeDuoId;
+  delete copy.checkInLat;
+  delete copy.checkInLng;
+  delete copy.checkedInAt;
+  delete copy.checkInNearby;
+  return copy as Omit<
+    T,
+    "checkInCode" | "checkInCodeExpiresAt" | "checkInCodeDuoId" | "checkInLat" | "checkInLng" | "checkedInAt" | "checkInNearby"
+  >;
 }

@@ -1,0 +1,13 @@
+{
+  "id": "P020",
+  "buys": true,
+  "purchases_first_month": 2,
+  "reason_code": "need",
+  "reason": "Het is gratis en dit is precies waar we in de groepsapp al jaren over discussiëren: wie is nou echt beter. Als ik onze vaste tegenstanders zover krijg dat ze zich ook inschrijven, dagen we ze meteen uit.",
+  "objection": "Het moet geen verplichting worden met deadlines en puntenaftrek, ik speel voor de lol. En als mijn vrienden niet meedoen, speel ik tegen vreemden en dan mis ik juist het punt.",
+  "would_change_my_mind": "Als onze vaste vriendenduo's weigeren mee te doen, haak ik waarschijnlijk na een paar potjes af.",
+  "price_too_cheap": 0.5,
+  "price_cheap": 1.5,
+  "price_expensive": 4,
+  "price_too_expensive": 6
+}

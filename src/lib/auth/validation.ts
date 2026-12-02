@@ -13,6 +13,9 @@ export const registerSchema = z.object({
   // een neutrale fallback en worden via /api/me/profile
   // (hasDisplayName: false) gevraagd er alsnog een in te stellen.
   displayName: displayNameSchema,
+  // Groepslink (akkoord PO 2026-12-02): code uit /register?ref=…; het formaat
+  // wordt pas in referralService gecontroleerd (ongeldig = genegeerd, geen fout).
+  referralCode: z.string().max(32).optional(),
 });
 
 export const loginSchema = z.object({

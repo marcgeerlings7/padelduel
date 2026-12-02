@@ -1,0 +1,13 @@
+{
+  "id": "P003",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "convenience",
+  "reason": "In het voor- en najaar zit ik al vast aan KNLTB-competitie en met drie of vier wisselende partners ga ik niet ook nog per combinatie een ladder bijhouden. Dat er een puntenaftrek op staat als we het niet binnen twee weken rond krijgen, maakt het voor mij eerder een verplichting dan iets leuks.",
+  "objection": "Ik wil geen penalty krijgen als het een keer niet lukt om binnen twee weken te spelen, en met mijn agenda en wisselende partners gaat dat gegarandeerd een keer mis.",
+  "would_change_my_mind": "Als ik de ladder kon pauzeren tijdens de KNLTB-competitie of drukke weken, zonder aftrek, en mijn rating niet per partnercombinatie versnipperd raakte.",
+  "price_too_cheap": 1,
+  "price_cheap": 2,
+  "price_expensive": 4,
+  "price_too_expensive": 7
+}

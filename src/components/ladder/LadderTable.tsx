@@ -25,6 +25,8 @@ export type ChallengeState = {
   actingDuo: { id: string; tier: number; maxTier: number } | null;
   /** Het uitdagende duo heeft al een lopende challenge → knoppen uitgeschakeld. */
   busy: boolean;
+  /** Uitdagen kan nu helemaal niet (regio in pre-launch of eigen duo gepauzeerd): reden als tooltip. */
+  blockedReason?: string | null;
   /** Duo-id waarvoor nu een uitdaging wordt verstuurd. */
   pendingId: string | null;
   onChallenge: (duoId: string, duoName: string) => void;
@@ -109,7 +111,8 @@ export function LadderTable({
               {group.entries.map((entry, index) => {
                 const isOwn = ownDuoIds.has(entry.id);
                 const isFirst = index === 0;
-                const canChallenge = Boolean(actingDuo) && !isOwn && (isActingTier || isPlacementTier);
+                const canChallenge =
+                  Boolean(actingDuo) && !isOwn && !entry.isPaused && (isActingTier || isPlacementTier);
                 const cell = cn(
                   "border-t align-middle",
                   isFirst ? "border-t-foreground/15 pt-9 pb-3" : "py-3",
@@ -194,6 +197,20 @@ export function LadderTable({
                                 Inactief
                               </span>
                             ) : null}
+                            {entry.isPaused ? (
+                              <span className="shrink-0 rounded-full bg-warning-soft px-1.5 py-px text-[0.6875rem] font-semibold text-warning">
+                                Pauze
+                              </span>
+                            ) : null}
+                            {entry.isFoundingDuo ? (
+                              <span
+                                title="Een van de eerste duo's van deze regio"
+                                className="shrink-0 rounded-full bg-ball px-1.5 py-px text-[0.6875rem] font-semibold text-ball-foreground"
+                              >
+                                <span aria-hidden>Founding</span>
+                                <span className="sr-only">Founding Duo</span>
+                              </span>
+                            ) : null}
                           </p>
                           {/* Meta-regel: alleen mobiel (vanaf sm eigen kolommen). */}
                           <p className="flex items-center gap-2 text-xs text-muted-foreground sm:hidden">
@@ -252,9 +269,12 @@ export function LadderTable({
                             type="button"
                             size="sm"
                             variant="soft"
-                            disabled={challenge.busy || challenge.pendingId !== null}
+                            disabled={Boolean(challenge.blockedReason) || challenge.busy || challenge.pendingId !== null}
                             aria-busy={challenge.pendingId === entry.id || undefined}
-                            title={challenge.busy ? "Je duo heeft al een actieve challenge" : undefined}
+                            title={
+                              challenge.blockedReason ??
+                              (challenge.busy ? "Je duo heeft al een actieve challenge" : undefined)
+                            }
                             onClick={() => challenge.onChallenge(entry.id, entry.name)}
                             className="size-9 px-0 sm:size-auto sm:h-9 sm:px-3"
                           >

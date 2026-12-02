@@ -46,6 +46,12 @@ export type Challenge = {
   dispute: DisputeSummary | null;
   /** Uitstelverzoeken, nieuwste eerst (status als Prisma-enumnaam). */
   postponements: ChallengePostponementSummary[];
+  /** QR-check-in (akkoord PO 2026-12-02). ownActiveCode alleen voor het duo dat hem maakte. */
+  checkIn?: {
+    checkedInAt: string | null;
+    nearby: boolean | null;
+    ownActiveCode: { code: string; expiresAt: string } | null;
+  };
 };
 
 export type ChallengePostponementSummary = {

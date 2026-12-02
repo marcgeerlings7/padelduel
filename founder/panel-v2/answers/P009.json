@@ -1,0 +1,13 @@
+{
+  "id": "P009",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "We spelen elke dinsdagavond vast op onze eigen club en dat loopt prima. Duo's van andere clubs uitdagen betekent extra avonden en zelf banen regelen, en juist dat gedoe lost dit niet op.",
+  "objection": "Een baan boeken blijft gedoe, en daarbovenop moet ik wachten tot er 400 duo's in Zwolle zijn. Ik betwijfel of die teller ooit volloopt, dus ik schrijf me niet in voor iets dat misschien nooit opengaat.",
+  "would_change_my_mind": "Als mensen van mijn eigen club of uit mijn WhatsApp-groep er al op staan en ons uitdagen, het liefst op onze vaste dinsdagbaan, zodat ik niets extra hoef te boeken.",
+  "price_too_cheap": 0.5,
+  "price_cheap": 1,
+  "price_expensive": 3,
+  "price_too_expensive": 5
+}

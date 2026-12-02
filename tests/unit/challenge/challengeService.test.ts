@@ -38,6 +38,8 @@ vi.mock("@/server/services/notificationService", () => ({
   },
   notifyChallengeReceived: mockNotify,
 }));
+const mockIsRegionLaunched = vi.fn();
+vi.mock("@/server/services/regionLaunchService", () => ({ isRegionLaunched: mockIsRegionLaunched }));
 vi.mock("@/server/repositories/platformConfigRepository", () => ({
   getConfigNumber: mockGetConfigNumber,
   getConfigNumberOrDefault: async (_key: string, defaultValue: number) => defaultValue,
@@ -59,7 +61,14 @@ const CONFIG = {
 };
 
 function duo(
-  overrides: Partial<{ id: string; regionId: string; currentRating: number; isActive: boolean; matchesPlayed: number }> = {},
+  overrides: Partial<{
+    id: string;
+    regionId: string;
+    currentRating: number;
+    isActive: boolean;
+    matchesPlayed: number;
+    pausedUntil: Date | null;
+  }> = {},
 ) {
   return {
     id: "duo-1",
@@ -68,6 +77,7 @@ function duo(
     isActive: true,
     // Standaard buiten de plaatsingsperiode (FR-4.2-gedrag).
     matchesPlayed: 10,
+    pausedUntil: null,
     ...overrides,
   };
 }
@@ -81,6 +91,7 @@ beforeEach(() => {
   mockPrisma.duoMembership.findFirst.mockResolvedValue({ id: "membership-1" });
   mockPrisma.challenge.findFirst.mockResolvedValue(null); // standaard: geen actieve challenge
   mockPrisma.ratingHistory.findFirst.mockResolvedValue(null); // standaard: geen cooldown
+  mockIsRegionLaunched.mockResolvedValue(true); // standaard: regio open
 });
 
 describe("proposeChallenge", () => {
@@ -208,6 +219,43 @@ describe("proposeChallenge", () => {
     await expect(proposeChallenge("duo-a", "duo-b", "user-1")).rejects.toMatchObject({
       code: "challenger_in_cooldown",
     });
+  });
+});
+
+describe("proposeChallenge: regio-lancering en pauzestand (akkoord PO 2026-12-02)", () => {
+  it("weigert uitdagen zolang de regio in pre-launch staat", async () => {
+    mockIsRegionLaunched.mockResolvedValueOnce(false);
+    mockPrisma.duo.findUnique
+      .mockResolvedValueOnce(duo({ id: "duo-a" }))
+      .mockResolvedValueOnce(duo({ id: "duo-b" }));
+
+    await expect(proposeChallenge("duo-a", "duo-b", "user-1")).rejects.toMatchObject({ code: "region_not_launched" });
+    expect(mockPrisma.challenge.create).not.toHaveBeenCalled();
+  });
+
+  it("weigert als het uitdagende duo gepauzeerd is", async () => {
+    mockPrisma.duo.findUnique
+      .mockResolvedValueOnce(duo({ id: "duo-a", pausedUntil: new Date(Date.now() + 86_400_000) }))
+      .mockResolvedValueOnce(duo({ id: "duo-b" }));
+
+    await expect(proposeChallenge("duo-a", "duo-b", "user-1")).rejects.toMatchObject({ code: "challenger_paused" });
+  });
+
+  it("weigert als het uitgedaagde duo gepauzeerd is", async () => {
+    mockPrisma.duo.findUnique
+      .mockResolvedValueOnce(duo({ id: "duo-a" }))
+      .mockResolvedValueOnce(duo({ id: "duo-b", pausedUntil: new Date(Date.now() + 86_400_000) }));
+
+    await expect(proposeChallenge("duo-a", "duo-b", "user-1")).rejects.toMatchObject({ code: "challenged_paused" });
+  });
+
+  it("een verlopen pauze blokkeert niet", async () => {
+    mockPrisma.duo.findUnique
+      .mockResolvedValueOnce(duo({ id: "duo-a", pausedUntil: new Date(Date.now() - 86_400_000) }))
+      .mockResolvedValueOnce(duo({ id: "duo-b" }));
+    mockPrisma.challenge.create.mockResolvedValueOnce({ id: "challenge-1" });
+
+    await expect(proposeChallenge("duo-a", "duo-b", "user-1")).resolves.toEqual({ id: "challenge-1" });
   });
 });
 

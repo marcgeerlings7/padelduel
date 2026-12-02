@@ -1,0 +1,13 @@
+{
+  "id": "P095",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "Het is gratis en het is precies waar ik al jaren op wacht: een rating voor mij en mijn vaste partner, zwart op wit. De competitie ligt nu stil, dus ik heb tijd; ik schrijf ons in en daag onze vaste vrienden uit, die baan boeken we toch al elke week.",
+  "objection": "Het werkt alleen als die vrienden zich ook inschrijven en in dezelfde tier zitten, anders sta ik in een ladder tegen vreemden in Zwolle. En een baan boeken blijft gedoe, dat lost dit niet op.",
+  "would_change_my_mind": "Als mijn vaste tegenstanders weigeren mee te doen, of als we niet tegen elkaar mogen omdat we in een andere tier vallen, haak ik af.",
+  "price_too_cheap": 0.5,
+  "price_cheap": 1.5,
+  "price_expensive": 3,
+  "price_too_expensive": 5
+}

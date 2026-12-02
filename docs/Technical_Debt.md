@@ -462,3 +462,97 @@ Eén schemamigratie: `20260928150000_knltb_profile_walkover_postponement_notific
 **UI:** `/api/regions` zet de demoregio achteraan (`sortRegionsDemoLast`, `src/lib/region/demo.ts`), zodat bezoekers en keuzelijsten standaard een echte regio tonen; de ladder opent voor ingelogde spelers in de regio van hun eerste duo. Daarbij een bestaande race opgelost: een tweede (strict-mode) regio-fetch overschreef de regiokeuze van de gebruiker.
 **Restrisico's:** het wachtwoord is bekend bij iedereen aan wie de PO het geeft; iedereen met dat wachtwoord kan de demo-data wijzigen (uitdagen, uitslagen). Resetten = een nieuwe migratie/handmatige SQL op de vaste id's (`d0000000-…`). Geen e-mailactivatie nodig. Admin-herberekening van de regio Demo wijzigt ook de demo-ratings (alleen ongespeelde duo's).
 **Tests:** e2e `12-demo-accounts` (inloggen, eigen regio als standaard, bezoeker ziet echte regio) → suite 21/21 groen; unit 544 groen.
+
+---
+
+## Lancering, pauze & groepslink (akkoord PO 2026-12-02)
+
+**Aanleiding:** het gesimuleerde kopers-panel (`/founder`, pitch v1 → v2) liet zien dat het kip-en-ei-probleem
+("lege ladder") en de verplichting ("geen tijd/vakantie") de belangrijkste redenen waren om af te haken. Pitch v2
+(lanceren bij een drempel) haalde 6/20 tegen 2/20, met als nieuwe bezwaren "geen openingsdatum" en "de drempel
+wordt misschien nooit gehaald". De PO koos alle vier de vervolgstappen.
+
+**Schema (migratie `20261202120000_region_launch_pause_referral`):**
+- `region.launch_threshold`, `region.launch_deadline`, `region.launched_at` (bestaande regio's: backfill op
+  `created_at` → open; daarna default `now()`). CHECK: een regio in pre-launch heeft een drempel of een datum.
+- `duo.paused_until`.
+- `app_user.referral_code` (uniek, lui aangemaakt) en `app_user.referred_by_user_id` (FK, `ON DELETE SET NULL`,
+  CHECK niet naar zichzelf).
+- platform_config: `duo_pause_max_days` = 28, `duo_pause_cooldown_days` = 14, `founding_duo_count` = 250.
+
+**Afgeleid, niet opgeslagen:** "regio open" = `launched_at IS NOT NULL`; "gepauzeerd" = `paused_until > now()`;
+Founding Duo = `ROW_NUMBER()` op `created_at` over alle duo's van de regio ≤ `founding_duo_count` (ook ontbonden
+duo's tellen mee in de volgorde, dus het label verschuift nooit naar een later duo).
+
+**Regels:**
+- Pre-launch: inschrijven en duo's vormen kan; `proposeChallenge` weigert met `region_not_launched`. De regio
+  gaat open via één voorwaardelijke `UPDATE … WHERE launched_at IS NULL` (idempotent) zodra het aantal actieve
+  duo's de drempel haalt (direct na het accepteren van een duo-uitnodiging) of de datum verstreken is (job
+  `/api/jobs/run-all`, elk uur). Admin: `/admin/regions` (pre-launch instellen of direct openen; terug naar
+  pre-launch alleen zolang er in de regio nog niet uitgedaagd is). Audit: `region_prelaunch_set`, `region_opened`.
+- Pauze: alleen zonder lopende uitdaging (PENDING/ACCEPTED), 1..`duo_pause_max_days` dagen, wachttijd
+  `duo_pause_cooldown_days` vanaf het einde van de vorige pauze (bij vroegtijdig stoppen vanaf dat moment).
+  Gepauzeerd duo kan niet uitdagen (`challenger_paused`) en niet uitgedaagd worden (`challenged_paused`), dus ook
+  geen forfeit. Audit: `duo_paused`, `duo_resumed`.
+- Groepslink: `/register?ref=<code>` (8 tekens, willekeurig, zonder 0/O/1/I/L). De teller op het dashboard telt
+  alleen geactiveerde accounts en toont nooit namen. Een onbekende code wordt stil genegeerd.
+
+**Bewuste keuzes / restrisico's:**
+- Race: `proposeChallenge` is niet transactioneel; pauzeren tegelijk met een binnenkomende uitdaging kan in een
+  klein venster allebei slagen (de uitdaging ontstaat dan bij een gepauzeerd duo). Pauze stoppen of de uitdaging
+  weigeren lost het op; een forfeit door niet reageren blijft in dat geval wel mogelijk.
+- Geen teller per club: er is geen club-entiteit (PRD §4: geen club-administratie). De groepslink is per speler.
+- Geen e-mail "je regio is open" bij de opening: de opening is wel zichtbaar op ladder/dashboard. Kandidaat voor
+  een volgende stap (nieuwe notificatiesoort met afmeldvoorkeur).
+- Bestaande productieregio's zijn open (backfill) en alle duo's daar zijn (≤ 250) Founding Duo.
+- De datum uit `/admin/regions` is het begin van die dag in de tijdzone van de browser van de admin.
+- Landingspagina en FAQ noemen bewust geen getallen (statisch); /info toont de actuele waarden uit platform_config.
+
+**Tests:** unit (lancering, pauze, groepslinkcode, challenge-weigeringen, dashboard/listMyDuos) → 573 groen;
+e2e `13-launch-pause-referral` (teller + geblokkeerd uitdagen + admin opent regio, pauze + wachttijd,
+registreren via groepslink) → volledige suite 25/25 groen. Seed: regio Zwijndrecht, users 38–43, duo's 19–21.
+
+---
+
+## QR-check-in, signalen & badges (akkoord PO 2026-12-02)
+
+**Aanleiding:** de PO wilde een moderne vervanger voor de screenshots uit Clanbase-tijd (bewijs dat er echt
+gespeeld is) en badges die spelers aan hun account binden. Akkoord op QR-check-in + automatische signalen +
+badges, direct naar productie.
+
+**Schema (migratie `20261202140000_check_in_signals_badges`):** op `challenge`: `check_in_code` (uniek),
+`check_in_code_expires_at`, `check_in_code_duo_id` (FK), `check_in_lat`/`check_in_lng` (tijdelijk),
+`checked_in_at`, `check_in_nearby`. platform_config: `check_in_code_valid_minutes` = 15,
+`check_in_max_distance_m` = 500, `signal_window_days` = 60, `signal_pair_min_matches` = 4,
+`signal_rating_gain_points` = 150, `signal_unverified_min_matches` = 5.
+
+**QR-check-in:** een lid van een duo maakt bij een geaccepteerde challenge een code (6 tekens, QR naar
+`/check-in?code=…`); alleen een actief lid van het ANDERE duo kan hem inwisselen (rij-lock, één keer). Daarna
+worden code en coördinaten gewist; alleen `checked_in_at` en `check_in_nearby` (true/false/null) blijven. De
+code staat nooit in de API-response voor het andere duo (`listChallengesForDuo` stript de kolommen).
+Audit: `challenge_checked_in`. Niet verplicht: een uitslag zonder check-in blijft geldig.
+
+**Signalen (`/admin/signals`):** afgeleid uit bevestigde wedstrijden van de afgelopen `signal_window_days`:
+speler aan beide kanten (hoog), steeds dezelfde twee duo's (hoog bij om beurten winnen en meestal zonder
+check-in), snelle stijger (ratingwinst uit wedstrijden; hoog vanaf 2× de drempel), nooit ingecheckt. Alleen
+informatief; geen "afgehandeld"-status (er wordt niets opgeslagen).
+
+**Badges:** 17 badges in vijf categorieën (`src/lib/badges/definitions.ts`), per speler berekend uit de
+wedstrijden van de duo's waar hij op dat moment lid van was. Zeldzaamheid = aandeel spelers met de badge. De
+volledige berekening loopt over alle spelers en wordt 5 minuten gecachet (`unstable_cache`, tag `badges`).
+
+**Bewuste keuzes / restrisico's:**
+- Check-in bewijst gelijktijdigheid, niet dat er gespeeld is: twee duo's die samenspannen kunnen de code
+  doorsturen. De locatiecheck maakt dat lastiger, maar is optioneel en te spoofen. Daarom de signalen erbij.
+- Een speler die in beide duo's zit (multi-duo) kan zijn eigen check-in doen; dat levert het signaal
+  "speler aan beide kanten" op. Tegen jezelf spelen wordt (nog) niet geblokkeerd bij het uitdagen.
+- Replay na een ongeldig verklaarde uitslag houdt de check-in van de challenge.
+- Badges: de berekening laadt alle wedstrijden en ratinghistorie; prima voor de huidige schaal, bij veel
+  groei omzetten naar een opgeslagen/incrementele berekening. Geen e-mail bij een nieuwe badge, geen badges
+  van andere spelers zichtbaar (alleen je eigen, op profiel en dashboard). "Koning" is de huidige nummer 1
+  (regio met ≥ 5 actieve duo's), niet "ooit nummer 1".
+- Signalendrempels staan in platform_config maar zijn nog niet aan echte data getoetst.
+
+**Tests:** unit (check-in, signalen, badges) → 597 groen; e2e `14-check-in-signals-badges` (QR tonen +
+scannen via `/check-in`, eigen code weigeren, signaal bij beheerder, badges op dashboard/profiel) → volledige
+suite 28/28 groen.

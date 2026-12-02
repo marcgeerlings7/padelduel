@@ -38,12 +38,21 @@ const KEYS: Record<string, KeyMeta> = {
   forfeit_dispute_window_days: { group: "challenges", label: "Termijn forfeit-dispute" },
   repeated_opponent_window_days: { group: "challenges", label: "Venster herhaalde tegenstander" },
   postponement_max_days: { group: "challenges", label: "Maximaal uitstel" },
+  check_in_code_valid_minutes: { group: "challenges", label: "Geldigheid check-incode" },
+  check_in_max_distance_m: { group: "challenges", label: "Check-in: max. afstand tussen telefoons" },
+  signal_window_days: { group: "security", label: "Signalen: periode" },
+  signal_pair_min_matches: { group: "security", label: "Signalen: wedstrijden tegen dezelfde tegenstander" },
+  signal_rating_gain_points: { group: "security", label: "Signalen: ratingwinst" },
+  signal_unverified_min_matches: { group: "security", label: "Signalen: wedstrijden zonder check-in" },
   postponement_max_per_challenge: { group: "challenges", label: "Uitstelverzoeken per challenge" },
   notification_auto_confirm_lead_hours: { group: "notifications", label: "Herinnering vóór automatisch bevestigen" },
   notification_match_deadline_lead_hours: { group: "notifications", label: "Herinnering vóór speeldeadline" },
   notification_response_deadline_lead_hours: { group: "notifications", label: "Herinnering vóór reactietermijn" },
   max_active_duos_per_user: { group: "duos", label: "Maximum actieve duo's per speler" },
   duo_dissolution_cooldown_days: { group: "duos", label: "Cooldown na ontbinding" },
+  duo_pause_max_days: { group: "duos", label: "Maximale pauze" },
+  duo_pause_cooldown_days: { group: "duos", label: "Wachttijd tussen pauzes" },
+  founding_duo_count: { group: "duos", label: "Founding Duo: eerste inschrijvingen per regio" },
   login_max_attempts: { group: "security", label: "Maximum mislukte inlogpogingen" },
   login_lockout_minutes: { group: "security", label: "Blokkeerduur na te veel pogingen" },
   availability_api_rate_limit_per_minute: { group: "security", label: "API-limiet" },
@@ -65,6 +74,10 @@ export function unitFor(key: string, value: string): string | null {
     return "punten";
   if (key === "placement_max_matches") return one ? "wedstrijd" : "wedstrijden";
   if (key === "placement_challenge_tiers_up") return one ? "tier" : "tiers";
+  if (key === "founding_duo_count") return one ? "duo" : "duo's";
+  if (key.endsWith("_distance_m")) return "meter";
+  if (key === "signal_rating_gain_points") return "punten";
+  if (key.endsWith("_min_matches")) return one ? "wedstrijd" : "wedstrijden";
   if (key.includes("_multiplier")) return "×";
   return null;
 }

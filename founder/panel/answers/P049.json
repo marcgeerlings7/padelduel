@@ -1,0 +1,13 @@
+{
+  "id": "P049",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "We spelen elke dinsdagavond met z'n tweeën op onze eigen club, en dat is precies wat ik leuk vind. Een ander duo van een andere club uitdagen betekent dat ik zelf een baan moet regelen en afspraken moet plannen, en dat gedoe wil ik niet erbij.",
+  "objection": "Een baan boeken blijft gedoe en dit lost dat niet op. Daarbovenop krijg je deadlines en puntenaftrek, terwijl ik vooral voor de gezelligheid speel.",
+  "would_change_my_mind": "Als we gewoon op onze vaste dinsdagavond op onze eigen club tegen een ander duo kunnen spelen, zonder zelf een baan te hoeven regelen.",
+  "price_too_cheap": 0.5,
+  "price_cheap": 1,
+  "price_expensive": 3,
+  "price_too_expensive": 5
+}

@@ -1,0 +1,91 @@
+{
+ "n": 100,
+ "seed": 2026,
+ "customer": {
+  "business": "PadelDuel, een regionale, cluboverstijgende ranked ladder voor padelduo's (padelduel.vercel.app)",
+  "target": "Competitieve recreatieve padelspelers in Nederland, 25 tot 45 jaar, die 1 tot 3 keer per week spelen, meestal met een of meer vaste partners (alle bedragen in euro)",
+  "where": "Nederland, eerste pilotregio rond Zwolle",
+  "age": [
+   25,
+   45
+  ],
+  "segments": [
+   {
+    "name": "Starter op de arbeidsmarkt / student-af",
+    "share": 0.3,
+    "income": [
+     28000,
+     45000
+    ]
+   },
+   {
+    "name": "Werkende met modaal tot ruim modaal inkomen",
+    "share": 0.45,
+    "income": [
+     45000,
+     75000
+    ]
+   },
+   {
+    "name": "Hoogopgeleide professional / ondernemer",
+    "share": 0.25,
+    "income": [
+     75000,
+     140000
+    ]
+   }
+  ],
+  "behaviours": [
+   {
+    "name": "Vast duo, wil bewijzen wie beter is",
+    "share": 0.22,
+    "how": "Speelt al jaren met dezelfde partner tegen dezelfde vrienden en wil eindelijk zwart op wit wie de beste is."
+   },
+   {
+    "name": "Speelt met meerdere partners",
+    "share": 0.18,
+    "how": "Heeft drie of vier wisselende partners en regelt potjes via WhatsApp-groepen."
+   },
+   {
+    "name": "Fanatieke Playtomic-gebruiker",
+    "share": 0.18,
+    "how": "Boekt alles via Playtomic, doet open matches en kijkt geregeld naar zijn of haar level."
+   },
+   {
+    "name": "KNLTB-competitiespeler",
+    "share": 0.14,
+    "how": "Speelt in de KNLTB-teamcompetitie en heeft een officiële rating; de agenda zit vaak vol."
+   },
+   {
+    "name": "Sociale speler die soms fanatiek wordt",
+    "share": 0.14,
+    "how": "Speelt vooral voor de gezelligheid, maar wil best weten waar hij of zij staat als het geen gedoe is."
+   },
+   {
+    "name": "Sceptisch over nog een app",
+    "share": 0.14,
+    "how": "Heeft al te veel apps op de telefoon en installeert alleen iets als vrienden het al gebruiken."
+   }
+  ],
+  "objections": [
+   "Ik heb al een KNLTB-rating, waarom nog een ranking?",
+   "Ik gebruik al Playtomic, nog een app erbij?",
+   "Zijn er in mijn regio wel genoeg duo's om tegen te spelen?",
+   "Mijn partner moet ook meedoen, en die is lastig over te halen",
+   "Ik wil geen penalty krijgen als het een keer niet lukt om binnen twee weken te spelen",
+   "Een baan boeken blijft gedoe, dat lost dit niet op",
+   "Wordt het niet te serieus? Ik speel voor de lol",
+   "Ik vertrouw de uitslagen van tegenstanders niet"
+  ],
+  "habits": [
+   "je speelt dinsdagavond vast met je partner op je eigen club",
+   "je boekt banen via Playtomic in de daluren omdat de avonden vol zitten",
+   "je zit in drie padel-WhatsApp-groepen waarin elke week potjes worden geregeld",
+   "je speelt in het voorjaar en najaar KNLTB-competitie",
+   "je hebt twee jonge kinderen en kunt hooguit één avond per week",
+   "je speelt in het weekend met vrienden en daarna een biertje",
+   "je reist voor je werk en wisselt vaak van club"
+  ]
+ },
+ "pitch": "PadelDuel: een gratis online ladder voor padelduo's in regio Zwolle (werkt in de browser, geen app). De ladder gaat pas open als er 400 duo's ingeschreven staan; tot die tijd speel je niets en heb je geen enkele verplichting. Op de site zie je de teller oplopen.\nSchrijf je in met je vaste partner, of nodig met één link je hele WhatsApp-groep of club uit, want hoe sneller de teller vol is, hoe eerder jullie spelen. Speel je met meerdere partners, dan krijgt elke combinatie een eigen rating. De eerste 250 duo's krijgen het blijvende label \"Founding Duo\"; de ladder gaat open op een openingsavond voor alle ingeschreven duo's.\nDaarna daag je duo's van jullie niveau uit, ook van andere clubs. Tijdens je eerste 10 wedstrijden mag je ook tot 2 rating-tiers hoger uitdagen. Heb je een KNLTB-speelsterkte, dan telt die mee in je startrating.\nEen uitslag telt pas als de tegenstander hem bevestigt. Een uitdaging beantwoord je binnen 5 dagen en speel je binnen 14 dagen; uitstel kan als beide duo's akkoord zijn; wie wegduikt krijgt een kleine vaste puntenaftrek. De baan boek je zelf, gewoon bij je club of via Playtomic.\nInschrijven, uitdagen, uitslagen en de ladder zijn gratis. Prijzen hieronder gaan over wat je per maand zou willen betalen voor een eventueel extra pakket (uitgebreide statistieken, scouting van tegenstanders), in euro.\n\"Kopen\" betekent hier: je schrijft je deze maand met je partner in en bent van plan je eerste uitdaging te spelen in de eerste week nadat de ladder opengaat."
+}

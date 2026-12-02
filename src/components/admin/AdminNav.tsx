@@ -1,6 +1,6 @@
 "use client";
 
-import { Gavel, KeyRound, SlidersHorizontal, UserCog, Gauge } from "lucide-react";
+import { Gavel, KeyRound, SlidersHorizontal, UserCog, Gauge, Rocket, Siren } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
@@ -12,6 +12,8 @@ const ITEMS = [
   { href: "/admin/platform-config", label: "Platform config", icon: SlidersHorizontal },
   { href: "/admin/users", label: "Gebruikers", icon: UserCog },
   { href: "/admin/start-ratings", label: "Startratings", icon: Gauge },
+  { href: "/admin/regions", label: "Lancering", icon: Rocket },
+  { href: "/admin/signals", label: "Signalen", icon: Siren },
 ] as const;
 
 /** Sub-navigatie tussen de beheerpagina's (horizontaal scrollbaar op mobiel). */

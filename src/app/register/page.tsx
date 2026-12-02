@@ -60,12 +60,20 @@ export default function RegisterPage() {
   const [resendFailed, setResendFailed] = useState(false);
   const [resending, setResending] = useState(false);
   const id = useId();
+  // Groepslink (akkoord PO 2026-12-02): /register?ref=<code>. Bewust via
+  // window.location i.p.v. useSearchParams (geen Suspense-grens nodig).
+  const [referralCode, setReferralCode] = useState<string | null>(null);
 
   useEffect(() => {
     if (getStoredToken()) {
       router.replace("/dashboard");
     }
   }, [router]);
+
+  useEffect(() => {
+    const ref = new URLSearchParams(window.location.search).get("ref")?.trim();
+    if (ref && ref.length <= 32) setReferralCode(ref);
+  }, []);
 
   const passwordTouched = password.length > 0;
   const passwordValid = isPasswordComplexEnough(password);
@@ -99,7 +107,12 @@ export default function RegisterPage() {
     try {
       const result = await apiFetch<{ message: string; emailSent?: boolean }>("/api/auth/register", {
         method: "POST",
-        body: JSON.stringify({ email, password, displayName: name.data }),
+        body: JSON.stringify({
+          email,
+          password,
+          displayName: name.data,
+          ...(referralCode ? { referralCode } : {}),
+        }),
       });
       setEmailWarning(result.emailSent === false ? result.message : null);
       setRegisteredEmail(email);
@@ -197,6 +210,13 @@ export default function RegisterPage() {
           </Link>
         </p>
       </header>
+
+      {referralCode ? (
+        <p role="status" className="rounded-lg border border-primary/25 bg-primary-soft/60 px-3 py-2.5 text-sm">
+          Je bent uitgenodigd via een groepslink. Maak je account aan en vorm een duo: zo telt je inschrijving mee
+          voor de opening van je regio.
+        </p>
+      ) : null}
 
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
         <div className="grid gap-2">
